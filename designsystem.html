@@ -87,7 +87,7 @@
 
 <nav class="ds-nav">
   <h1>Designsystem<br>documenten</h1>
-  <div class="ver">documenten.css · v0.6.1</div>
+  <div class="ver">documenten.css · v0.7</div>
 
   <div class="ds-controls">
     <label>Thema</label>
@@ -258,6 +258,28 @@
         <tr><td>is-crit</td><td>Gevaar, verbod, incident, hoog risico.</td></tr>
         <tr><td>is-info</td><td>Neutrale informatie, onbekend.</td></tr>
         <tr><td>is-accent</td><td>Expliciet de themakleur, bv. binnen een andere toon.</td></tr>
+      </table>
+    </div>
+
+    <h3 style="margin-top:24px">Vijfpuntsschaal</h3>
+    <p class="ds-lead">Voor risiconiveau en elke inschalingsfactor (kans, ernstgraad, blootstelling, blootgestelden, blootstellingsperiode, omstandigheden). Waarde <i>n</i> → <code>is-schaal-n</code>. De vertaling naar kleur zit in het systeem; een project geeft alleen het getal door. Niet ingeschaald: geen toon.</p>
+    <div class="ds-comp">
+      <div class="ds-example" data-code>
+<div class="doc-pills">
+  <span class="doc-pill is-schaal-5">Zeer groot (5)</span>
+  <span class="doc-pill is-schaal-4">Groot (4)</span>
+  <span class="doc-pill is-schaal-3">Matig (3)</span>
+  <span class="doc-pill is-schaal-2">Klein (2)</span>
+  <span class="doc-pill is-schaal-1">Zeer klein (1)</span>
+  <span class="doc-pill">Niet ingeschaald</span>
+</div>
+      </div>
+      <table class="ds-classes">
+        <tr><td>is-schaal-5</td><td>Zeer groot — rood.</td></tr>
+        <tr><td>is-schaal-4</td><td>Groot — oranje (gelijk aan het standaardaccent).</td></tr>
+        <tr><td>is-schaal-3</td><td>Matig — geel.</td></tr>
+        <tr><td>is-schaal-2</td><td>Klein — groen.</td></tr>
+        <tr><td>is-schaal-1</td><td>Zeer klein — lichtgrijs (<code>--faint</code>).</td></tr>
       </table>
     </div>
   </section>

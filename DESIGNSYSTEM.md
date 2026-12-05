@@ -1,4 +1,4 @@
-# Designsystem documenten — v0.6.1
+# Designsystem documenten — v0.7
 
 Gedeelde huisstijl voor alle afdrukbare HTML-documenten uit de AI-projecten
 (werkplekinstructiekaarten, risicoanalyses, rapporten, samenvattingen).
@@ -51,8 +51,12 @@ en `voorbeeld.html` visueel vóór de push.
 2. **Status loopt via een toonklasse:** `is-ok`, `is-warn`, `is-crit`,
    `is-info`, `is-accent`. Op het component of een omhullend element. Nooit
    eigen klassen als `.rood`, `.high`, `.level-high`.
-   Risiconiveau: hoog → `is-crit`, middel → `is-warn`, laag → `is-ok`,
-   onbekend → `is-info`.
+   **Vijfpuntsschaal** (risiconiveau, kans, ernstgraad, blootstelling,
+   blootgestelden, blootstellingsperiode, omstandigheden): waarde *n* →
+   `is-schaal-n`. 5 zeer groot = rood · 4 groot = oranje · 3 matig = geel ·
+   2 klein = groen · 1 zeer klein = lichtgrijs. Niet ingeschaald → geen toon.
+   Een project vertaalt een waarde nooit zelf naar een kleur of een
+   tussencategorie (hoog/middel/laag); het geeft alleen het getal door.
 3. **Componenten hebben geen buitenmarge.** Afstand komt van `.doc-body`
    (verticaal) en `.doc-grid` / `.doc-split` (naast elkaar). Geen losse
    marge-uitzonderingen per pagina; past een vaste pagina niet, dan inkorten
@@ -88,6 +92,7 @@ wit) en tekst (`--mix-ink`, 55% op zwart). Neutralen zijn mengsels van navy.
 |---|---|
 | Accent (thema) | `--accent`, `--accent-soft`, `--accent-line`, `--accent-ink`, `--accent-on` |
 | Toon (status) | `--tone`, `--tone-bg`, `--tone-line`, `--tone-ink`, `--tone-on` — gezet door `is-ok` (groen), `is-warn` (geel), `is-crit` (rood), `is-info` (blauw), `is-accent` |
+| Toon (schaal) | dezelfde tokens, gezet door `is-schaal-1` (lichtgrijs: `--faint`) … `is-schaal-5` (rood); oranje = `--oranje`, gelijk aan het standaardaccent |
 | Tekst | `--ink` (titels), `--ink-2` (lopende tekst), `--muted`, `--faint`, `--on-dark`, `--on-dark-2`, `--on-dark-3` |
 | Vlakken | `--page-bg`, `--surface`, `--surface-2`, `--line`, `--line-2`, `--brand`, `--brand-2`, `--on-dark-bg`, `--on-dark-line` |
 
@@ -224,6 +229,10 @@ Projectcss in `template.html`, uitsluitend met tokens:
 4. Verhoog de versie in de kop van `documenten.css` en hieronder.
 
 ## Versies
+
+- **v0.7** (2026-12-05) — vijfpuntsschaal `is-schaal-1` … `is-schaal-5`
+  (lichtgrijs, groen, geel, oranje, rood) voor risiconiveau en de
+  inschalingsfactoren. Vervangt de vertaling hoog/middel/laag per project.
 
 - **v0.6.1** (2026-12-05) — fout rechtgezet: de zebrastreep van `.doc-table`
   (`tr:nth-child(even)`) woog zwaarder dan `.doc-table__groep`, waardoor elke

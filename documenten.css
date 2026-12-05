@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   HUISSTIJL · DOCUMENTEN — designsystem v0.6.1
+   HUISSTIJL · DOCUMENTEN — designsystem v0.7
    Richtlijnen: DESIGNSYSTEM.md · Visuele referentie: designsystem.html
 
    Cascadelagen (later wint, ongeacht specificiteit):
@@ -113,7 +113,16 @@
   .is-crit  { --tone:var(--rood);   --tone-on:var(--wit); }
   .is-info  { --tone:var(--blauw);  --tone-on:var(--wit); }
   .is-accent{ --tone:var(--accent); --tone-on:var(--accent-on); }
-  .is-ok,.is-warn,.is-crit,.is-info,.is-accent{
+  /* Vijfpuntsschaal (risiconiveau, kans, ernst, blootstelling, omstandigheden …):
+     waarde n → .is-schaal-n. De vertaling waarde → kleur ligt hier, niet in een project.
+     5 zeer groot = rood · 4 groot = oranje · 3 matig = geel · 2 klein = groen · 1 zeer klein = lichtgrijs */
+  .is-schaal-5{ --tone:var(--rood);   --tone-on:var(--wit); }
+  .is-schaal-4{ --tone:var(--oranje); --tone-on:var(--wit); }
+  .is-schaal-3{ --tone:var(--geel);   --tone-on:var(--zwart); }
+  .is-schaal-2{ --tone:var(--groen);  --tone-on:var(--wit); }
+  .is-schaal-1{ --tone:var(--faint);  --tone-on:var(--ink); }
+  .is-ok,.is-warn,.is-crit,.is-info,.is-accent,
+  .is-schaal-1,.is-schaal-2,.is-schaal-3,.is-schaal-4,.is-schaal-5{
     --tone-bg:color-mix(in srgb,var(--tone) var(--mix-bg),var(--wit));
     --tone-line:color-mix(in srgb,var(--tone) var(--mix-line),var(--wit));
     --tone-ink:color-mix(in srgb,var(--tone) var(--mix-ink),var(--zwart));
