@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haakse slijper — VIK-sjabloon</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="documenten.css">
+  <style>
+    /* Alleen wat dit sjabloon eigen heeft — geen kleuren, groottes of afrondingen */
+    @page{ size:A4; margin:8mm 10mm; }
+    .vik{ --flow-max:210mm; --rail-w:32mm; }
+    .vik .doc-header__in,
+    .vik .vik-kern{ padding-right:58mm; }   /* ruimte voor de zwevende illustratie */
+  </style>
+</head>
+<body>
+
+<article class="doc-flow vik">
+  <div class="doc-rail">
+
+    <!-- Header + QR -->
+    <div class="doc-rail__cel doc-rail__cel--midden"><span class="doc-rail__qr"><i class="fa-solid fa-qrcode"></i></span></div>
+    <header class="doc-header doc-header--licht">
+      <div class="doc-header__in">
+        <div class="doc-kicker">Veiligheidsinstructiekaart</div>
+        <div class="doc-title"><h1>Haakse slijper</h1></div>
+        <div class="doc-sub">Slijpen en doorslijpen van metaal en steen</div>
+        <div class="doc-pills"><span class="doc-pill">Atelier B1</span><span class="doc-pill">V3</span><span class="doc-pill">2026-10-12</span></div>
+      </div>
+      <figure class="doc-figure doc-figure--zwevend doc-figure--polaroid" id="illustratie" style="--figure-bottom:-24mm">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'%3E%3Crect width='120' height='160' fill='%23f6f7f9'/%3E%3Crect x='20' y='70' width='70' height='22' rx='6' fill='%2320305f'/%3E%3Ccircle cx='92' cy='81' r='22' fill='%23c2c8d6' stroke='%2320305f' stroke-width='4'/%3E%3Crect x='30' y='92' width='14' height='30' rx='4' fill='%2320305f'/%3E%3C/svg%3E" alt="Haakse slijper">
+        <figcaption class="doc-figure__label">Haakse slijper</figcaption>
+      </figure>
+    </header>
+
+    <!-- Kern -->
+    <div class="doc-rail__cel is-warn"><span class="doc-rail__icoon"><i class="fa-solid fa-circle-info"></i></span><span class="doc-rail__label">Kern</span></div>
+    <section class="doc-zone is-warn vik-kern">
+      <h2 class="doc-sec doc-sec--lijn">Veelvoorkomende fout</h2>
+      <p class="doc-statement">De beschermkap wegdraaien om sneller te werken — een losgeslagen schijf raakt dan je gezicht.</p>
+    </section>
+
+    <!-- 5-secondencheck -->
+    <div class="doc-rail__cel is-ok"><span class="doc-rail__icoon"><i class="fa-solid fa-clipboard-check"></i></span><span class="doc-rail__label">5-check</span></div>
+    <section class="doc-zone">
+      <h2 class="doc-sec doc-sec--lijn">5-secondencheck</h2>
+      <ol class="doc-numlist">
+        <li>Schijf past bij het toerental en is onbeschadigd.</li>
+        <li>Beschermkap staat tussen schijf en lichaam.</li>
+        <li>Werkstuk is vastgeklemd.</li>
+      </ol>
+    </section>
+
+    <!-- Gevaren -->
+    <div class="doc-rail__cel" data-thema="gevaar"><span class="doc-rail__icoon"><i class="fa-solid fa-triangle-exclamation"></i></span><span class="doc-rail__label">Gevaren</span></div>
+    <section class="doc-zone" data-thema="gevaar">
+      <h2 class="doc-sec doc-sec--lijn">Gevaren</h2>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-card doc-card--icoon"><img class="doc-picto" src="assets/W001.png" alt=""><div class="doc-card__t">Wegspringende deeltjes en vonken</div></div>
+        <div class="doc-card doc-card--icoon"><img class="doc-picto" src="assets/W012.png" alt=""><div class="doc-card__t">Elektriciteit</div></div>
+        <div class="doc-card doc-card--icoon"><img class="doc-picto" src="assets/W024.png" alt=""><div class="doc-card__t">Knelgevaar voor de handen</div></div>
+      </div>
+    </section>
+
+    <!-- Bescherming -->
+    <div class="doc-rail__cel" data-thema="gebod"><span class="doc-rail__icoon"><i class="fa-solid fa-shield-halved"></i></span><span class="doc-rail__label">Bescherming</span></div>
+    <section class="doc-zone" data-thema="gebod">
+      <h2 class="doc-sec doc-sec--lijn">Bescherming</h2>
+      <div class="doc-grid doc-grid--5 doc-grid--stretch">
+        <div class="doc-card doc-card--staand"><img class="doc-picto doc-picto--l" src="assets/M004.png" alt=""><div class="doc-card__t">Draag oogbescherming</div></div>
+        <div class="doc-card doc-card--staand"><img class="doc-picto doc-picto--l" src="assets/M003.png" alt=""><div class="doc-card__t">Draag gehoorbescherming</div></div>
+        <div class="doc-card doc-card--staand"><img class="doc-picto doc-picto--l" src="assets/M009.png" alt=""><div class="doc-card__t">Draag beschermhandschoenen</div></div>
+        <div class="doc-card doc-card--staand"><img class="doc-picto doc-picto--l" src="assets/M008.png" alt=""><div class="doc-card__t">Draag veiligheidsschoenen</div></div>
+        <div class="doc-card doc-card--staand"><img class="doc-picto doc-picto--l" src="assets/M017.png" alt=""><div class="doc-card__t">Draag adembescherming</div></div>
+      </div>
+    </section>
+
+    <!-- Overgang naar pagina 2 -->
+    <div class="doc-ommezijde">zie ommezijde <i class="fa-solid fa-arrow-right-long"></i></div>
+    <div class="doc-pagebreak" aria-hidden="true"><i class="fa-solid fa-scissors"></i> Pagina 2</div>
+
+    <!-- Werkfasen -->
+    <div class="doc-rail__cel doc-break"><span class="doc-rail__icoon"><i class="fa-solid fa-list-check"></i></span><span class="doc-rail__label">Werkfasen</span></div>
+    <section class="doc-zone doc-break">
+      <h2 class="doc-sec doc-sec--lijn">Werkfasen</h2>
+      <div class="doc-grid doc-grid--3 doc-grid--stretch">
+        <div class="doc-card doc-stack"><span><span class="doc-pill doc-pill--solid is-accent">Voorbereiding</span></span><ul class="doc-bullets"><li>Controleer schijf en kap.</li><li>Klem het werkstuk vast.</li></ul></div>
+        <div class="doc-card doc-stack"><span><span class="doc-pill doc-pill--solid is-accent">Uitvoering</span></span><ul class="doc-bullets"><li>Twee handen aan de machine.</li><li>Vonken weg van personen.</li></ul></div>
+        <div class="doc-card doc-stack"><span><span class="doc-pill doc-pill--solid is-accent">Afsluiting</span></span><ul class="doc-bullets"><li>Laat de schijf uitlopen.</li><li>Stekker uit, dan pas neerleggen.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- Niet doen -->
+    <div class="doc-rail__cel" data-thema="verbod"><span class="doc-rail__icoon"><i class="fa-solid fa-ban"></i></span><span class="doc-rail__label">Niet doen</span></div>
+    <section class="doc-zone is-crit" data-thema="verbod">
+      <h2 class="doc-sec doc-sec--lijn">Niet doen</h2>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-card doc-card--icoon"><img class="doc-picto" src="assets/P010.png" alt=""><div class="doc-card__t">Schijf niet aanraken tijdens uitlopen</div></div>
+        <div class="doc-card doc-card--icoon"><img class="doc-picto" src="assets/P031.png" alt=""><div class="doc-card__t">Schakelaar niet vastzetten</div></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="doc-rail__cel"></div>
+    <footer class="doc-footer doc-footer--licht">
+      <div class="doc-footer__in">
+        <img class="doc-footer__logo" src="assets/logo-cvo-de-verdieping.svg" alt="CVO De Verdieping">
+        <span>Haakse slijper</span>
+        <span style="text-align:right">V3<br>2026-10-12</span>
+      </div>
+    </footer>
+
+  </div>
+</article>
+
+<!-- Schermlaag -->
+<aside class="doc-ui-picker" id="picker">
+  <div class="doc-ui-picker__kop" id="picker-kop"><span>VIK's</span><i class="fa-solid fa-chevron-down"></i></div>
+  <div class="doc-ui-picker__body">
+    <ul class="doc-ui-picker__lijst">
+      <li>Boormachine</li>
+      <li aria-current="true">Haakse slijper</li>
+      <li>Lamellenfrees</li>
+    </ul>
+    <div class="doc-ui-picker__sectie">
+      <span class="doc-ui-label">Illustratie</span>
+      <div class="doc-ui-seg" id="stijl">
+        <button type="button" data-stijl="">Standaard</button>
+        <button type="button" data-stijl="doc-figure--kantel">Sticker</button>
+        <button type="button" data-stijl="doc-figure--polaroid" aria-pressed="true">Polaroid</button>
+        <button type="button" data-stijl="uitstekend">Uitsteek</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script>
+document.getElementById('picker-kop').addEventListener('click', () =>
+  document.getElementById('picker').toggleAttribute('data-dicht'));
+
+document.getElementById('stijl').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const fig = document.getElementById('illustratie');
+  fig.classList.remove('doc-figure--kantel', 'doc-figure--polaroid');
+  const uit = b.dataset.stijl === 'uitstekend';
+  fig.style.removeProperty('--figure-top');
+  document.querySelector('.vik').style.overflow = uit ? 'visible' : '';   // anders wordt de uitsteek afgesneden
+  if (uit) fig.style.setProperty('--figure-top', '-12mm');
+  else if (b.dataset.stijl) fig.classList.add(b.dataset.stijl);
+  document.querySelectorAll('#stijl button').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designsystem documenten</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="documenten.css">
+  <style>
+    /* Documentatieschil (ds-) — geen onderdeel van het systeem, gebruikt wel de tokens */
+    body{ background:var(--surface-2); font-size:var(--fs-base); }
+    .ds{ display:grid; grid-template-columns:230px minmax(0,1fr); min-height:100vh; }
+    .ds-nav{ position:sticky; top:0; height:100vh; overflow-y:auto; background:linear-gradient(180deg,var(--brand),var(--brand-2)); color:var(--on-dark-2); padding:24px 18px; }
+    .ds-nav h1{ color:var(--on-dark); font-size:var(--fs-l); line-height:1.2; }
+    .ds-nav .ver{ font-family:var(--font-mono); font-size:var(--fs-xs); color:var(--on-dark-3); margin-top:4px; }
+    .ds-nav h3{ color:var(--on-dark-3); font-size:var(--fs-xs); letter-spacing:.18em; text-transform:uppercase; margin:22px 0 6px; }
+    .ds-nav a{ display:block; color:var(--on-dark-2); text-decoration:none; padding:4px 8px; border-radius:var(--radius-s); font-size:var(--fs-s); }
+    .ds-nav a:hover{ background:rgba(255,255,255,.08); color:var(--on-dark); }
+    .ds-controls{ margin-top:22px; display:grid; gap:8px; }
+    .ds-controls label{ font-size:var(--fs-xs); letter-spacing:.12em; text-transform:uppercase; color:var(--on-dark-3); }
+    .ds-seg{ display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--on-dark-bg); border-radius:var(--radius); padding:3px; }
+    .ds-seg button{ flex:1; border:0; background:transparent; color:var(--on-dark-2); font:inherit; font-size:var(--fs-s); padding:5px; border-radius:var(--radius-s); cursor:pointer; }
+    .ds-seg button.on{ background:var(--surface); color:var(--ink); font-weight:700; }
+
+    .ds-main{ padding:40px 48px 80px; max-width:1180px; }
+    .ds-main > section{ margin-bottom:56px; scroll-margin-top:20px; }
+    .ds-main > section > h2{ font-size:var(--fs-xl); margin-bottom:6px; }
+    .ds-main > section > h3{ font-size:var(--fs-l); margin:28px 0 6px; }
+    .ds-comp__head h3{ font-size:var(--fs-l); }
+    .ds-lead{ color:var(--muted); max-width:72ch; margin-bottom:16px; }
+    .ds-main > section > p{ max-width:76ch; }
+    .ds-main > section > p + p{ margin-top:8px; }
+    .ds-main :not(pre) > code{ font-family:var(--font-mono); font-size:var(--fs-s); background:var(--surface); border:1px solid var(--line); padding:1px 5px; border-radius:var(--radius-s); color:var(--ink); }
+
+    .ds-comp{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-top:16px; }
+    .ds-comp__head{ padding:16px 20px 12px; border-bottom:1px solid var(--line); }
+    .ds-comp__head h3{ margin:0 0 4px; }
+    .ds-comp__head p{ color:var(--muted); font-size:var(--fs-s); }
+    .ds-use{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:10px; font-size:var(--fs-s); }
+    .ds-use b{ display:block; font-size:var(--fs-xs); letter-spacing:.12em; text-transform:uppercase; margin-bottom:3px; }
+    .ds-use .ja b{ color:var(--groen); } .ds-use .nee b{ color:var(--rood); }
+    .ds-example{ padding:24px 20px; background:var(--surface); }
+    .ds-example.flush{ padding:0; }
+    .ds-example.grijs{ background:var(--page-bg); }
+    .ds-code{ position:relative; background:var(--brand-2); color:var(--on-dark-2); }
+    .ds-code pre{ margin:0; padding:14px 20px; overflow-x:auto; font-family:var(--font-mono); font-size:var(--fs-s); line-height:1.55; max-height:260px; }
+    .ds-code button{ position:absolute; top:8px; right:10px; border:1px solid var(--on-dark-line); background:transparent; color:var(--on-dark-2); font:inherit; font-size:var(--fs-xs); border-radius:var(--radius-s); padding:3px 8px; cursor:pointer; }
+    .ds-classes{ width:100%; border-collapse:collapse; font-size:var(--fs-s); }
+    .ds-classes td{ border-top:1px solid var(--line); padding:6px 20px; vertical-align:top; }
+    .ds-classes td:first-child{ width:34%; font-family:var(--font-mono); font-size:var(--fs-s); color:var(--ink); white-space:nowrap; }
+
+    .ds-swatches{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+    .ds-swatch{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; font-size:var(--fs-s); }
+    .ds-swatch i{ display:block; height:46px; border-bottom:1px solid var(--line); }
+    .ds-swatch > div:not(.ds-steps){ padding:6px 9px; }
+    .ds-swatch .n{ font-family:var(--font-mono); color:var(--ink); font-weight:600; }
+    .ds-swatch .v{ font-family:var(--font-mono); color:var(--muted); }
+    .ds-swatch .r{ color:var(--accent-ink); }
+    .ds-steps{ display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); }
+    .ds-steps span{ display:block; min-width:0; }
+    .ds-steps span + span{ border-left:1px solid var(--line); }
+    .ds-steps i{ display:block; height:24px; border:0; }
+    .ds-steps b{ display:block; padding:3px 6px 0; font-size:var(--fs-xs); color:var(--muted); font-weight:500; }
+    .ds-steps em{ display:block; padding:0 6px 4px; font-style:normal; font-family:var(--font-mono); font-size:var(--fs-xs); color:var(--muted); }
+    .ds-scale{ display:grid; gap:8px; }
+    .ds-scale > div{ display:grid; grid-template-columns:110px 70px 1fr; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:8px 14px; }
+    .ds-scale .n{ font-family:var(--font-mono); font-size:var(--fs-s); color:var(--ink); }
+    .ds-scale .v{ font-family:var(--font-mono); font-size:var(--fs-s); color:var(--muted); }
+    .ds-bar{ height:12px; background:var(--accent); border-radius:var(--radius-s); }
+    .ds-themes{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+    .ds-theme{ background:var(--surface); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-flow); display:flex; flex-direction:column; }
+    .ds-theme .doc-body{ padding:var(--sp-4); }
+    .ds-theme .doc-title h1{ font-size:var(--fs-l); }
+    .ds-static .doc-ui-picker{ position:static; }
+    .ds-principles{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (max-width:900px){
+      .ds{ grid-template-columns:1fr; }
+      .ds-nav{ position:static; height:auto; }
+      .ds-main{ padding:24px 16px 60px; }
+      .ds-use,.ds-principles{ grid-template-columns:1fr; }
+      .ds-themes{ grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="ds">
+
+<nav class="ds-nav">
+  <h1>Designsystem<br>documenten</h1>
+  <div class="ver">documenten.css · v0.6.1</div>
+
+  <div class="ds-controls">
+    <label>Thema</label>
+    <div class="ds-seg" data-ctl="thema"><button class="on" data-v="">Standaard</button><button data-v="gevaar">Gevaar</button><button data-v="gebod">Gebod</button><button data-v="verbod">Verbod</button></div>
+  </div>
+
+  <h3>Start</h3>
+  <a href="#gebruik">Gebruik</a>
+  <a href="#principes">Principes</a>
+  <h3>Fundamenten</h3>
+  <a href="#kleur">Kleur</a>
+  <a href="#typografie">Typografie</a>
+  <a href="#ruimte">Ruimte en vorm</a>
+  <a href="#themas">Thema's</a>
+  <a href="#tonen">Tonen</a>
+  <h3>Layout</h3>
+  <a href="#pagina">Paginavormen</a>
+  <a href="#raster">Inhoud en raster</a>
+  <h3>Componenten</h3>
+  <a href="#c-header">Header</a>
+  <a href="#c-sec">Sectiekop</a>
+  <a href="#c-pill">Pill</a>
+  <a href="#c-signal">Signaalwoord</a>
+  <a href="#c-kv">Kerngegeven</a>
+  <a href="#c-card">Kaart en icoon</a>
+  <a href="#c-steps">Stappen</a>
+  <a href="#c-list">Lijsten</a>
+  <a href="#c-table">Datatabel</a>
+  <a href="#c-deflist">Coderijen</a>
+  <a href="#c-callout">Callout</a>
+  <a href="#c-band">Band</a>
+  <a href="#c-media">Media</a>
+  <a href="#c-footer">Footer</a>
+  <a href="#c-rail">Rail-layout</a>
+  <a href="#c-licht">Lichte header en footer</a>
+  <a href="#c-statement">Kernboodschap en genummerd</a>
+  <a href="#c-picto">Pictogram</a>
+  <a href="#c-figure">Figuur</a>
+  <a href="#c-paginering">Paginering</a>
+  <a href="#c-ui">Schermlaag</a>
+  <a href="#hulp">Hulpklassen</a>
+  <h3>Verder</h3>
+  <a href="voorbeeld.html">Sjablonen (A4 + doorlopend) ↗</a>
+  <a href="sjabloon-vik.html">VIK met rail ↗</a>
+  <a href="#bijdragen">Uitbreiden</a>
+</nav>
+
+<main class="ds-main">
+
+  <!-- ═══ START ═══ -->
+  <section id="gebruik">
+    <h2>Gebruik</h2>
+    <p class="ds-lead">Eén stylesheet voor alle afdrukbare documenten uit de AI-projecten: werkplekinstructiekaarten, risicoanalyses, rapporten. Deze pagina is de visuele referentie; de afspraken staan in <code>DESIGNSYSTEM.md</code>.</p>
+    <div class="ds-comp"><div class="ds-code"><pre>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"&gt;
+&lt;link rel="stylesheet" href="../Huisstijl/documenten.css"&gt;
+
+&lt;!-- optioneel, na de stylesheet: ander paginaformaat --&gt;
+&lt;style&gt;@page { size: A3 landscape; margin: 12mm; }&lt;/style&gt;
+
+&lt;body data-thema="gevaar"&gt;   &lt;!-- of op één .doc-sheet --&gt;</pre></div></div>
+  </section>
+
+  <section id="principes">
+    <h2>Principes</h2>
+    <div class="ds-principles">
+      <div class="doc-card"><div class="doc-card__t">Tokens, geen kleurcodes</div><div class="doc-card__d">Hexwaarden staan alleen in de basiskleuren. Componenten gebruiken betekenistokens (<code>--accent</code>, <code>--ink-2</code>), zodat een thema alles in één keer omzet.</div></div>
+      <div class="doc-card"><div class="doc-card__t">Status via een toon</div><div class="doc-card__d">Elke statuskleur loopt via <code>is-ok</code>, <code>is-warn</code>, <code>is-crit</code>, <code>is-info</code> of <code>is-accent</code>. Geen eigen klassen als <code>.rood</code> of <code>.high</code>.</div></div>
+      <div class="doc-card"><div class="doc-card__t">Afstand van de container</div><div class="doc-card__d">Componenten hebben geen buitenmarge. <code>.doc-body</code> en <code>.doc-grid</code> bepalen de ritmiek; geen marge-uitzonderingen per pagina.</div></div>
+      <div class="doc-card"><div class="doc-card__t">Print is de norm</div><div class="doc-card__d">Maten in pt en mm, kleuren blijven bij afdruk behouden. Schermextra's (badges, galerijen) verdwijnen op papier.</div></div>
+      <div class="doc-card"><div class="doc-card__t">Voorspelbare cascade</div><div class="doc-card__d">Cascadelagen: <code>tokens → basis → layout → componenten → thema → hulp</code>. Projectcss buiten een laag wint altijd, zonder <code>!important</code>.</div></div>
+      <div class="doc-card"><div class="doc-card__t">Eén naamgeving</div><div class="doc-card__d"><code>doc-blok</code>, <code>doc-blok__deel</code>, <code>doc-blok--variant</code>. Prefix <code>doc-</code> voorkomt botsingen met bestaande projectcss.</div></div>
+    </div>
+  </section>
+
+  <!-- ═══ FUNDAMENTEN ═══ -->
+  <section id="kleur">
+    <h2>Kleur</h2>
+    <p class="ds-lead">Acht kleuren, meer niet. Elke tint wordt met dezelfde drie mengstappen afgeleid: <b>achtergrond</b> (12% op wit), <b>lijn</b> (30% op wit) en <b>tekst</b> (55% op zwart). Zo bestaan er geen bijna-gelijke tinten meer. Wissel het thema links om het accent te zien verschuiven.</p>
+    <h3>Palet en afgeleiden</h3>
+    <div class="ds-swatches" id="sw-palet"></div>
+    <h3>Accent (volgt het thema)</h3>
+    <div class="ds-swatches" id="sw-accent"></div>
+    <h3>Neutralen (afgeleid van navy)</h3>
+    <div class="ds-swatches" id="sw-neutraal"></div>
+  </section>
+
+  <section id="typografie">
+    <h2>Typografie</h2>
+    <p class="ds-lead">IBM Plex Sans voor tekst, IBM Plex Mono voor codes, nummers en meetwaarden. Groottes in pt omdat het eindproduct papier is.</p>
+    <div class="ds-scale" id="type-scale"></div>
+  </section>
+
+  <section id="ruimte">
+    <h2>Ruimte en vorm</h2>
+    <div class="ds-scale" id="space-scale"></div>
+    <h3>Afronding</h3>
+    <div class="ds-scale" id="radius-scale"></div>
+  </section>
+
+  <section id="themas">
+    <h2>Thema's</h2>
+    <p class="ds-lead">De thema's volgen de categorieën van veiligheidssignalisatie (ISO 7010). Een thema verandert alleen het accent en de band onder de header en boven de footer; alle componenten volgen vanzelf. Zet <code>data-thema</code> op <code>html</code>, <code>body</code> of één <code>.doc-sheet</code>, zodat één document gemengde pagina's kan hebben.</p>
+    <div class="ds-themes">
+      <div class="ds-theme">
+        <header class="doc-header"><div class="doc-header__in"><div class="doc-kicker">Rapport</div><div class="doc-title"><h1>Standaard</h1></div></div></header>
+        <div class="doc-body">
+          <h2 class="doc-sec">Samenvatting</h2>
+          <div class="doc-kv"><div class="doc-kv__k">Opleiding</div><div class="doc-kv__v">Stukadoor</div></div>
+          <div class="doc-pills"><span class="doc-pill doc-pill--solid is-accent">Huisstijl</span><span class="doc-pill is-accent">Accent</span></div>
+        </div>
+        <footer class="doc-footer doc-footer--slank"><div class="doc-footer__in"><div class="doc-footer__lijn"><span>STANDAARD</span><span>1/1</span></div></div></footer>
+      </div>
+      <div class="ds-theme" data-thema="gevaar">
+        <header class="doc-header"><div class="doc-header__in"><div class="doc-kicker">Werkplekinstructiekaart</div><div class="doc-title"><h1>Gevaar</h1></div></div></header>
+        <div class="doc-body">
+          <h2 class="doc-sec">Gevaren</h2>
+          <div class="doc-kv"><div class="doc-kv__k">Product</div><div class="doc-kv__v">Ontkalker</div></div>
+          <div class="doc-pills"><span class="doc-pill doc-pill--solid is-accent">Gevaar</span><span class="doc-pill is-accent">Accent</span></div>
+        </div>
+        <footer class="doc-footer doc-footer--slank"><div class="doc-footer__in"><div class="doc-footer__lijn"><span>GEVAAR</span><span>1/1</span></div></div></footer>
+      </div>
+      <div class="ds-theme" data-thema="gebod">
+        <header class="doc-header"><div class="doc-header__in"><div class="doc-kicker">Werkplekinstructiekaart</div><div class="doc-title"><h1>Gebod</h1></div></div></header>
+        <div class="doc-body">
+          <h2 class="doc-sec">Verplichte PBM</h2>
+          <div class="doc-kv"><div class="doc-kv__k">Draag</div><div class="doc-kv__v">Veiligheidsbril</div></div>
+          <div class="doc-pills"><span class="doc-pill doc-pill--solid is-accent">Verplicht</span><span class="doc-pill is-accent">Accent</span></div>
+        </div>
+        <footer class="doc-footer doc-footer--slank"><div class="doc-footer__in"><div class="doc-footer__lijn"><span>GEBOD</span><span>1/1</span></div></div></footer>
+      </div>
+      <div class="ds-theme" data-thema="verbod">
+        <header class="doc-header"><div class="doc-header__in"><div class="doc-kicker">Werkplekinstructiekaart</div><div class="doc-title"><h1>Verbod</h1></div></div></header>
+        <div class="doc-body">
+          <h2 class="doc-sec">Niet toegestaan</h2>
+          <div class="doc-kv"><div class="doc-kv__k">Verboden</div><div class="doc-kv__v">Open vuur</div></div>
+          <div class="doc-pills"><span class="doc-pill doc-pill--solid is-accent">Verboden</span><span class="doc-pill is-accent">Accent</span></div>
+        </div>
+        <footer class="doc-footer doc-footer--slank"><div class="doc-footer__in"><div class="doc-footer__lijn"><span>VERBOD</span><span>1/1</span></div></div></footer>
+      </div>
+    </div>
+    <div class="ds-comp">
+      <table class="ds-classes">
+        <tr><td>(geen)</td><td>Standaard, oranje accent. Rapporten, risicoanalyses, overzichten zonder één signalisatiecategorie.</td></tr>
+        <tr><td>data-thema="gevaar"</td><td>Geel, zwart-gele band. Waarschuwing voor een gevaar: productkaart, gevaarlijke stof, machinegevaar.</td></tr>
+        <tr><td>data-thema="gebod"</td><td>Blauw, effen band. Verplichte handeling: PBM-instructie, verplichte werkwijze.</td></tr>
+        <tr><td>data-thema="verbod"</td><td>Rood, rood-witte band. Wat niet mag: verboden handelingen, toegangsverbod.</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:12px">Let op de overlap met de tonen: in het verbod-thema heeft het accent dezelfde kleur als <code>is-crit</code>, in het gebod-thema dezelfde als <code>is-info</code>. Dat is bewust (één rood, één blauw in het hele systeem), maar gebruik het accent dan voor structuur en de toon alleen voor echte statusinformatie.</p>
+  </section>
+
+  <section id="tonen">
+    <h2>Tonen</h2>
+    <p class="ds-lead">Zet een toonklasse op het component of op een omhullend element; alles daarbinnen neemt de toon over. Zonder toon valt elk component terug op neutraal of accent.</p>
+    <div class="ds-comp">
+      <div class="ds-example" data-code>
+<div class="doc-grid doc-grid--5">
+  <div class="doc-kv"><div class="doc-kv__k">geen toon</div><div class="doc-kv__v">Accent</div></div>
+  <div class="doc-kv is-ok"><div class="doc-kv__k">is-ok</div><div class="doc-kv__v">In orde</div></div>
+  <div class="doc-kv is-warn"><div class="doc-kv__k">is-warn</div><div class="doc-kv__v">Let op</div></div>
+  <div class="doc-kv is-crit"><div class="doc-kv__k">is-crit</div><div class="doc-kv__v">Kritiek</div></div>
+  <div class="doc-kv is-info"><div class="doc-kv__k">is-info</div><div class="doc-kv__v">Info</div></div>
+</div>
+      </div>
+      <table class="ds-classes">
+        <tr><td>is-ok</td><td>Positief, toegestaan, laag risico.</td></tr>
+        <tr><td>is-warn</td><td>Aandacht, voorzorg, middel risico.</td></tr>
+        <tr><td>is-crit</td><td>Gevaar, verbod, incident, hoog risico.</td></tr>
+        <tr><td>is-info</td><td>Neutrale informatie, onbekend.</td></tr>
+        <tr><td>is-accent</td><td>Expliciet de themakleur, bv. binnen een andere toon.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══ LAYOUT ═══ -->
+  <section id="pagina">
+    <h2>Paginavormen</h2>
+    <p class="ds-lead">Kies per document één vorm.</p>
+    <div class="ds-comp">
+      <table class="ds-classes">
+        <tr><td>.doc-sheet</td><td>Vaste pagina, A4 staand. Voor kaarten en fiches die exact één vel moeten zijn. Inhoud die niet past wordt afgesneden: controleer elke pagina visueel.</td></tr>
+        <tr><td>.doc-sheet--a4-liggend<br>.doc-sheet--a3-liggend</td><td>Ander formaat. Zet ook de bijhorende <code>@page</code>-regel in het document.</td></tr>
+        <tr><td>.doc-flow</td><td>Doorlopend document waarvan de hoogte de inhoud volgt (risicoanalyse, rapport). Maximale breedte via <code>--flow-max</code>.</td></tr>
+        <tr><td>[data-thema]</td><td><code>gevaar</code>, <code>gebod</code> of <code>verbod</code>; op <code>html</code>, <code>body</code> of één pagina. Zie Thema's.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="raster">
+    <h2>Inhoud en raster</h2>
+    <p class="ds-lead"><code>.doc-body</code> zet tussen elk blok <code>--gap-block</code>, en direct na een sectiekop een kleinere afstand. Rasters gebruiken altijd dezelfde tussenruimte.</p>
+    <div class="ds-comp">
+      <div class="ds-example grijs" data-code>
+<div class="doc-body" style="background:var(--surface);padding:20px">
+  <h2 class="doc-sec">Sectie</h2>
+  <div class="doc-grid doc-grid--3">
+    <div class="doc-card">1/3</div><div class="doc-card">1/3</div><div class="doc-card">1/3</div>
+  </div>
+  <div class="doc-split" style="--split:90px">
+    <div class="doc-media"><span>vaste kolom</span></div>
+    <div class="doc-card">doc-split: vaste kolom + rest</div>
+  </div>
+</div>
+      </div>
+      <table class="ds-classes">
+        <tr><td>.doc-body</td><td>Inhoudszone met paginamarge en verticale ritmiek.</td></tr>
+        <tr><td>.doc-grid--2 … --5</td><td>Gelijke kolommen. <code>--ruim</code> voor meer tussenruimte, <code>--stretch</code> voor gelijke hoogte.</td></tr>
+        <tr><td>.doc-split</td><td>Vaste kolom (standaard 150px, via <code>--split</code>) + rest.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══ COMPONENTEN ═══ -->
+  <section id="c-header">
+    <h2>Componenten</h2>
+    <p class="ds-lead">Elk component met voorbeeld, code en klassen. Wissel het thema links om het gedrag te zien.</p>
+
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Header</h3><p>Documentkop met soort, titel, metadata en optioneel pictogrammen of signaalwoord.</p></div>
+      <div class="ds-example flush" data-code>
+<header class="doc-header">
+  <div class="doc-header__in">
+    <div class="doc-header__aside">
+      <span class="doc-tile"><i class="fa-solid fa-fire"></i></span>
+    </div>
+    <div class="doc-kicker">Werkplekinstructiekaart</div>
+    <div class="doc-title"><h1>Titel van het document</h1></div>
+    <div class="doc-sub">Code <strong>VIK-012</strong> · versie 3</div>
+    <div class="doc-pills">
+      <span class="doc-pill doc-pill--ghost">Atelier B1</span>
+      <span class="doc-pill doc-pill--solid is-ok">Goedgekeurd</span>
+    </div>
+  </div>
+</header>
+      </div>
+      <table class="ds-classes">
+        <tr><td>.doc-header__aside</td><td>Rechtsboven: pictogramtegels.</td></tr>
+        <tr><td>.doc-title</td><td>Flexrij: titel links, eventueel <code>.doc-signal</code> rechts.</td></tr>
+        <tr><td>.doc-tile / --l</td><td>Witte tegel 52px / 78px voor pictogram of QR.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="c-sec">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Sectiekop</h3><p>Opent elk inhoudsblok. Altijd een <code>h2</code> of <code>h3</code>.</p>
+        <div class="ds-use"><div class="ja"><b>Wel</b>Kort zelfstandig naamwoord: “Beschermingsmiddelen”.</div><div class="nee"><b>Niet</b>Volzinnen of twee koppen direct na elkaar.</div></div></div>
+      <div class="ds-example" data-code>
+<h2 class="doc-sec">Persoonlijke beschermingsmiddelen</h2>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-pill">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Pill</h3><p>Kort label of status. Zacht met een toon, vol met <code>--solid</code>, transparant op donker met <code>--ghost</code>.</p>
+        <div class="ds-use"><div class="ja"><b>Wel</b>Één tot drie woorden; risiconiveau, status, locatie.</div><div class="nee"><b>Niet</b>Zinnen of klikbare knoppen.</div></div></div>
+      <div class="ds-example" data-code>
+<div class="doc-pills">
+  <span class="doc-pill">Neutraal</span>
+  <span class="doc-pill is-ok">Laag</span>
+  <span class="doc-pill is-warn">Middel</span>
+  <span class="doc-pill is-crit">Hoog</span>
+  <span class="doc-pill is-info">Onbekend</span>
+  <span class="doc-pill doc-pill--solid is-crit">Kritiek</span>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-signal">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Signaalwoord</h3><p>CLP-signaalwoord in de header. Standaard rood; binnen een thema in de themakleur.</p></div>
+      <div class="ds-example" data-code>
+<div style="display:flex;gap:12px">
+  <div class="doc-signal"><span class="doc-signal__k">Signaalwoord</span><span class="doc-signal__v">Gevaar</span></div>
+  <div class="doc-signal is-warn"><span class="doc-signal__k">Signaalwoord</span><span class="doc-signal__v">Waarschuwing</span></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-kv">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Kerngegeven</h3><p>Label met waarde. Getint als chip, of als witte kaart met <code>--outline</code> voor tellers.</p></div>
+      <div class="ds-example" data-code>
+<div class="doc-grid doc-grid--4 doc-grid--stretch">
+  <div class="doc-kv"><div class="doc-kv__k">Leverancier</div><div class="doc-kv__v">Voorbeeld nv</div></div>
+  <div class="doc-kv"><div class="doc-kv__k">Opslag</div><div class="doc-kv__v doc-mono">5–25 °C</div></div>
+  <div class="doc-kv doc-kv--outline"><div class="doc-kv__k">Totaal</div><div class="doc-kv__v doc-kv__v--groot">35</div><div class="doc-kv__d">Unieke risico's</div></div>
+  <div class="doc-kv doc-kv--outline is-crit"><div class="doc-kv__k">Hoog</div><div class="doc-kv__v doc-kv__v--groot">6</div><div class="doc-kv__d">Verhoogd of ernstig</div></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-card">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Kaart en icoon</h3><p>Afgebakend blok met titel en uitleg, optioneel met icoonvak. <code>--tint</code> geeft een lichte themakleur.</p></div>
+      <div class="ds-example" data-code>
+<div class="doc-grid doc-grid--3">
+  <div class="doc-card doc-card--tint doc-card--icoon">
+    <span class="doc-icon"><i class="fa-solid fa-wind"></i></span>
+    <div><div class="doc-card__t">Ventileren</div><div class="doc-card__d">Goed verluchte ruimte. <span class="doc-code">P271</span></div></div>
+  </div>
+  <div class="doc-card doc-card--icoon">
+    <span class="doc-icon"><i class="fa-solid fa-hand"></i></span>
+    <div><div class="doc-card__t">Handschoenen</div><div class="doc-card__d">Nitril, EN 374.</div></div>
+  </div>
+  <div class="doc-card doc-card--icoon is-info">
+    <span class="doc-icon"><i class="fa-solid fa-circle-info"></i></span>
+    <div><div class="doc-card__t">Met toon</div><div class="doc-card__d">Icoon volgt de toon.</div></div>
+  </div>
+</div>
+      </div>
+      <table class="ds-classes">
+        <tr><td>.doc-icon / --s / --rond</td><td>Icoonvak 30px / 22px / rond. Volgt de toon, anders het accent.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="c-steps">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Stappen</h3><p>Volgtijdelijke handeling in één doorlopende band. Neutraal grijs: stappen zijn geen waarschuwing.</p>
+        <div class="ds-use"><div class="ja"><b>Wel</b>Drie tot vijf stappen met een korte gebiedende titel.</div><div class="nee"><b>Niet</b>Een opsomming zonder volgorde: gebruik dan een lijst.</div></div></div>
+      <div class="ds-example" data-code>
+<div class="doc-steps">
+  <div class="doc-step"><div class="doc-step__n">01</div><div class="doc-step__t">Voorbereiden</div><div class="doc-step__d">PBM aantrekken.</div></div>
+  <div class="doc-steps__sep"></div>
+  <div class="doc-step"><div class="doc-step__n">02</div><div class="doc-step__t">Uitvoeren</div><div class="doc-step__d">Dun aanbrengen.</div></div>
+  <div class="doc-steps__sep"></div>
+  <div class="doc-step"><div class="doc-step__n">03</div><div class="doc-step__t">Afronden</div><div class="doc-step__d">Verpakking sluiten.</div></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-list">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Lijsten</h3><p><code>.doc-list</code> voor wel/niet-lijsten met icoon; <code>.doc-bullets</code> voor compacte opsommingen.</p></div>
+      <div class="ds-example" data-code>
+<div class="doc-grid doc-grid--3 doc-grid--ruim">
+  <ul class="doc-list is-ok">
+    <li><span class="doc-icon doc-icon--s doc-icon--rond"><i class="fa-solid fa-check"></i></span>Verpakking gesloten bewaren</li>
+    <li><span class="doc-icon doc-icon--s doc-icon--rond"><i class="fa-solid fa-check"></i></span>Handen wassen na gebruik</li>
+  </ul>
+  <ul class="doc-list is-crit">
+    <li><span class="doc-icon doc-icon--s doc-icon--rond"><i class="fa-solid fa-xmark"></i></span>Niet mengen met zuren</li>
+    <li><span class="doc-icon doc-icon--s doc-icon--rond"><i class="fa-solid fa-xmark"></i></span>Niet eten of drinken</li>
+  </ul>
+  <ul class="doc-bullets">
+    <li>Buiten bereik van kinderen.</li>
+    <li>Koel en droog bewaren.</li>
+  </ul>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-table">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Datatabel</h3><p>Echte <code>&lt;table&gt;</code> voor gestructureerde gegevens. Groepsrijen met <code>.doc-table__groep</code>; kop blijft staan op scherm (<code>--sticky</code>) en herhaalt bij afdruk.</p></div>
+      <div class="ds-example" data-code>
+<table class="doc-table doc-table--sticky">
+  <thead><tr><th style="width:5%">#</th><th>Risico</th><th>Omschrijving</th><th style="width:14%">Niveau</th></tr></thead>
+  <tbody>
+    <tr class="doc-table__groep"><td colspan="4">Mechanische gevaren <span class="doc-muted">(2 risico's)</span></td></tr>
+    <tr><td>1</td><td><strong>Snijden aan handgereedschap</strong><div class="doc-muted">Mes, cutter</div></td><td>Voorbeeldtekst.</td><td><span class="doc-pill is-crit">Hoog</span></td></tr>
+    <tr><td>2</td><td><strong>Knellen</strong></td><td><span class="doc-leeg">Niet ingevuld</span></td><td><span class="doc-pill is-warn">Middel</span></td></tr>
+  </tbody>
+</table>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-deflist">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Coderijen</h3><p>Code + tekst in twee kolommen: H/P-zinnen, specificaties. Codekolom via <code>--deflist-k</code>.</p></div>
+      <div class="ds-example" data-code>
+<div class="doc-deflist">
+  <div class="doc-deflist__row"><span class="doc-code">H314</span><span>Veroorzaakt ernstige brandwonden en oogletsel.</span></div>
+  <div class="doc-deflist__row"><span class="doc-code">H290</span><span>Kan bijtend zijn voor metalen.</span></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-callout">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Callout</h3><p>Kader met toon voor veiligheid, incident of opmerking. Witte <code>__item</code>-kaders groeperen een zin met zijn opvolging (<code>.doc-follow</code>).</p>
+        <div class="ds-use"><div class="ja"><b>Wel</b>Eén boodschap per kader; toon past bij de inhoud.</div><div class="nee"><b>Niet</b>Hele pagina's in callouts: dan verliest de toon zijn betekenis.</div></div></div>
+      <div class="ds-example" data-code>
+<div class="doc-grid doc-grid--2">
+  <div class="doc-callout is-crit">
+    <div class="doc-callout__h"><i class="fa-solid fa-triangle-exclamation"></i>Bij incident</div>
+    <div class="doc-callout__item">
+      <div>Bij inslikken: mond spoelen. <span class="doc-code">P301+P330</span></div>
+      <div class="doc-follow">Geen braken opwekken.</div>
+    </div>
+    <div class="doc-callout__item"><div>Bij contact met de ogen: spoelen. <span class="doc-code">P305</span></div></div>
+  </div>
+  <div class="doc-callout is-warn">
+    <div class="doc-callout__h"><i class="fa-solid fa-shield-halved"></i>Veiligheid</div>
+    <ul class="doc-bullets"><li>Buiten bereik van kinderen.</li><li>Niet mengen met zuren.</li></ul>
+  </div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-band">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Band</h3><p>Horizontale reeks gelijke vakken met scheidingslijn: EHBO per blootstellingsweg, opslagcondities.</p></div>
+      <div class="ds-example" data-code>
+<div class="doc-band is-crit">
+  <div><span class="doc-icon doc-icon--s"><i class="fa-solid fa-eye"></i></span><div><strong>Ogen</strong><div class="doc-klein doc-muted">15 min spoelen.</div></div></div>
+  <div><span class="doc-icon doc-icon--s"><i class="fa-solid fa-hand"></i></span><div><strong>Huid</strong><div class="doc-klein doc-muted">Wassen met water.</div></div></div>
+  <div><span class="doc-icon doc-icon--s"><i class="fa-solid fa-lungs"></i></span><div><strong>Inademing</strong><div class="doc-klein doc-muted">Frisse lucht.</div></div></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-media">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Media</h3><p>Altijd vierkant. Het voorbeeld is een liggend beeld met donkere randen links en rechts: die vallen weg. Foto's worden centraal bijgesneden; productfoto's met <code>--contain</code> volledig getoond. <code>__meer</code> verdwijnt bij afdruk.</p></div>
+      <div class="ds-example" data-code>
+<div class="doc-grid doc-grid--5">
+  <div class="doc-media"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23c2cae4'/%3E%3Ccircle cx='200' cy='125' r='70' fill='%23ec5a2a'/%3E%3Crect x='0' y='0' width='60' height='250' fill='%2320305f'/%3E%3Crect x='340' y='0' width='60' height='250' fill='%2320305f'/%3E%3C/svg%3E" alt=""></div>
+  <div class="doc-media"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23c2cae4'/%3E%3Ccircle cx='200' cy='125' r='70' fill='%23ec5a2a'/%3E%3Crect x='0' y='0' width='60' height='250' fill='%2320305f'/%3E%3Crect x='340' y='0' width='60' height='250' fill='%2320305f'/%3E%3C/svg%3E" alt=""><span class="doc-media__meer">+2</span></div>
+  <div class="doc-media doc-media--contain"><i class="fa-solid fa-flask"></i><span class="doc-media__cap">Product</span></div>
+  <div class="doc-media"><span>(Geen illustratie)</span></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-footer">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Footer</h3><p>Afzender, noodnummers en documentregel. <code>--slank</code> toont alleen de documentregel.</p></div>
+      <div class="ds-example flush" data-code>
+<footer class="doc-footer">
+  <div class="doc-footer__in">
+    <div class="doc-footer__grid">
+      <div><div class="doc-footer__naam">Organisatie</div><div class="doc-footer__tekst">Straat 1 · 1000 Gemeente</div><div class="doc-footer__klein">Disclaimer.</div></div>
+      <div><h4>Noodnummers</h4><div class="doc-footer__k">Antigifcentrum</div><div class="doc-footer__v">070 245 245</div></div>
+      <span class="doc-tile doc-tile--l"><i class="fa-solid fa-qrcode"></i></span>
+    </div>
+    <div class="doc-footer__lijn"><span>VIK-012 · V3</span><span>PAGINA 1/2</span></div>
+  </div>
+</footer>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-rail">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Rail-layout</h3><p>Donkere linkerbalk met per sectie een icoon. Kinderen staan paarsgewijs: <code>.doc-rail__cel</code> + <code>.doc-zone</code>, zodat elk icoon de hoogte van zijn sectie volgt. Zet een thema of toon op de cel om de iconcirkel te kleuren. Volledig voorbeeld: <a href="sjabloon-vik.html">sjabloon-vik.html</a>.</p>
+        <div class="ds-use"><div class="ja"><b>Wel</b>Documenten met vaste, herkenbare secties (VIK, fiche).</div><div class="nee"><b>Niet</b>Doorlopende tabellen of rapporten: daar neemt de balk alleen breedte in.</div></div></div>
+      <div class="ds-example grijs" data-code>
+<div class="doc-rail" style="--rail-w:26mm;background-color:var(--surface)">
+  <div class="doc-rail__cel is-ok"><span class="doc-rail__icoon"><i class="fa-solid fa-clipboard-check"></i></span><span class="doc-rail__label">Check</span></div>
+  <section class="doc-zone">
+    <h2 class="doc-sec doc-sec--lijn">5-secondencheck</h2>
+    <ol class="doc-numlist"><li>Schijf onbeschadigd.</li><li>Beschermkap op zijn plaats.</li></ol>
+  </section>
+  <div class="doc-rail__cel" data-thema="verbod"><span class="doc-rail__icoon"><i class="fa-solid fa-ban"></i></span><span class="doc-rail__label">Niet doen</span></div>
+  <section class="doc-zone is-crit" data-thema="verbod">
+    <h2 class="doc-sec doc-sec--lijn">Niet doen</h2>
+    <div class="doc-card doc-card--icoon"><img class="doc-picto" src="assets/P010.png" alt=""><div class="doc-card__t">Schijf niet aanraken tijdens uitlopen</div></div>
+  </section>
+</div>
+      </div>
+      <table class="ds-classes">
+        <tr><td>.doc-rail</td><td>Rastercontainer; breedte balk via <code>--rail-w</code> (standaard 32mm). De balk loopt door tot onderaan.</td></tr>
+        <tr><td>.doc-rail__cel / --midden</td><td>Cel in de balk; <code>--midden</code> centreert verticaal (bv. naast de header).</td></tr>
+        <tr><td>.doc-rail__icoon / __label / __qr</td><td>Iconcirkel in thema- of toonkleur, label, witte QR-tegel.</td></tr>
+        <tr><td>.doc-zone</td><td>Sectie met eigen marge en ritmiek; getint met een toon (<code>is-warn</code>, <code>is-crit</code>).</td></tr>
+        <tr><td>data-thema op cel en zone</td><td>Thema's werken ook per sectie: gevaren in geel, bescherming in blauw, niet doen in rood.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="c-licht">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Lichte header en footer</h3><p>Witte variant voor documenten met een rail of band die zelf het contrast levert. De kicker wordt een pill.</p></div>
+      <div class="ds-example flush" data-code>
+<header class="doc-header doc-header--licht">
+  <div class="doc-header__in">
+    <div class="doc-kicker">Veiligheidsinstructiekaart</div>
+    <div class="doc-title"><h1>Haakse slijper</h1></div>
+    <div class="doc-sub">Slijpen en doorslijpen van metaal en steen</div>
+    <div class="doc-pills"><span class="doc-pill">Atelier B1</span><span class="doc-pill">V3</span></div>
+  </div>
+</header>
+<footer class="doc-footer doc-footer--licht">
+  <div class="doc-footer__in">
+    <img class="doc-footer__logo" src="assets/logo-cvo-de-verdieping.svg" alt="CVO De Verdieping">
+    <span>Haakse slijper</span>
+    <span>V3 · 2026-10-12</span>
+  </div>
+</footer>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-statement">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Kernboodschap, genummerde lijst, sectiekop met lijn</h3><p><code>.doc-statement</code> voor de ene zin die moet blijven hangen; <code>.doc-numlist</code> voor een korte controle in vaste volgorde; <code>.doc-sec--lijn</code> trekt de kop door tot de rand.</p></div>
+      <div class="ds-example" data-code>
+<div class="doc-zone is-warn" style="border-radius:var(--radius)">
+  <h2 class="doc-sec doc-sec--lijn">Veelvoorkomende fout</h2>
+  <p class="doc-statement">De beschermkap wegdraaien om sneller te werken.</p>
+</div>
+<div class="doc-zone">
+  <h2 class="doc-sec doc-sec--lijn">5-secondencheck</h2>
+  <ol class="doc-numlist"><li>Schijf past bij het toerental.</li><li>Werkstuk is vastgeklemd.</li></ol>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-picto">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Pictogram en staande kaart</h3><p>ISO 7010-pictogrammen als afbeelding in twee maten. Liggend in een icoonkaart (gevaren, verboden), staand voor PBM-rijen. Een kaart met alleen een titel wordt verticaal gecentreerd.</p></div>
+      <div class="ds-example" data-code>
+<div class="doc-grid doc-grid--2">
+  <div class="doc-card doc-card--icoon"><img class="doc-picto" src="assets/W012.png" alt=""><div class="doc-card__t">Elektriciteit</div></div>
+  <div class="doc-card doc-card--icoon is-crit"><img class="doc-picto" src="assets/P031.png" alt=""><div class="doc-card__t">Schakelaar niet vastzetten</div></div>
+</div>
+<div class="doc-grid doc-grid--5 doc-grid--stretch" style="margin-top:var(--sp-3)">
+  <div class="doc-card doc-card--staand"><img class="doc-picto doc-picto--l" src="assets/M004.png" alt=""><div class="doc-card__t">Draag oogbescherming</div></div>
+  <div class="doc-card doc-card--staand"><img class="doc-picto doc-picto--l" src="assets/M009.png" alt=""><div class="doc-card__t">Draag beschermhandschoenen</div></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-figure">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Figuur</h3><p>Illustratie met kader. <code>--polaroid</code> voegt een naamlabel toe, <code>--kantel</code> draait licht. <code>--zwevend</code> plaatst ze absoluut, bv. over de grens tussen header en eerste sectie; positie via <code>--figure-top</code>, <code>--figure-bottom</code>, <code>--figure-right</code>, <code>--figure-w</code>. Een negatieve <code>--figure-top</code> laat ze boven de pagina uitsteken.</p></div>
+      <div class="ds-example" data-code>
+<div class="doc-grid doc-grid--4">
+  <figure class="doc-figure" style="height:140px"><img src="assets/M004.png" alt=""><figcaption class="doc-figure__label">Standaard</figcaption></figure>
+  <figure class="doc-figure doc-figure--polaroid" style="height:140px"><img src="assets/M004.png" alt=""><figcaption class="doc-figure__label">Polaroid</figcaption></figure>
+  <figure class="doc-figure doc-figure--polaroid doc-figure--kantel" style="height:140px"><img src="assets/M004.png" alt=""><figcaption class="doc-figure__label">Polaroid + kantel</figcaption></figure>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-paginering">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Paginering</h3><p>Voor een tweezijdig document in één doorlopende opmaak. <code>.doc-pagebreak</code> toont op scherm waar pagina 2 begint, <code>.doc-ommezijde</code> verschijnt alleen op papier, <code>.doc-break</code> forceert de nieuwe pagina.</p></div>
+      <div class="ds-example" data-code>
+<div class="doc-pagebreak"><i class="fa-solid fa-scissors"></i> Pagina 2</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="c-ui">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Schermlaag</h3><p>Bediening rond een document: keuzelijst, knoppengroep en galerij. Alles met <code>doc-ui-</code> verdwijnt bij afdruk. Toestand via attributen: <code>data-dicht</code> (ingeklapt), <code>aria-current</code> (gekozen item), <code>aria-pressed</code> (actieve knop), <code>data-open</code> en <code>data-enkel</code> (galerij).</p></div>
+      <div class="ds-example grijs ds-static" data-code>
+<aside class="doc-ui-picker">
+  <div class="doc-ui-picker__kop"><span>VIK's</span><i class="fa-solid fa-chevron-down"></i></div>
+  <div class="doc-ui-picker__body">
+    <ul class="doc-ui-picker__lijst"><li>Boormachine</li><li aria-current="true">Haakse slijper</li><li>Lamellenfrees</li></ul>
+    <div class="doc-ui-picker__sectie">
+      <span class="doc-ui-label">Illustratie</span>
+      <div class="doc-ui-seg"><button type="button" aria-pressed="true">Standaard</button><button type="button">Polaroid</button></div>
+    </div>
+  </div>
+</aside>
+      </div>
+      <table class="ds-classes">
+        <tr><td>.doc-ui-picker</td><td>Zwevende keuzelijst rechtsboven (VIK, risicoanalyse).</td></tr>
+        <tr><td>.doc-ui-seg + .doc-ui-label</td><td>Groep schakelknoppen met label.</td></tr>
+        <tr><td>.doc-ui-lightbox</td><td>Galerij over het hele scherm; <code>__knop--vorige</code>, <code>--volgende</code>, <code>--sluit</code>.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="hulp">
+    <h2>Hulpklassen</h2>
+    <div class="ds-comp">
+      <div class="ds-example" data-code>
+<p>Code <span class="doc-code">H314</span> · <span class="doc-mono">mono 12,5</span> · <span class="doc-muted">gedempt</span> · <span class="doc-leeg">Niet ingevuld</span> · <span class="doc-ph">nog in te vullen</span></p>
+      </div>
+      <table class="ds-classes">
+        <tr><td>.doc-code</td><td>H/P-code, artikelnummer; volgt de toon.</td></tr>
+        <tr><td>.doc-mono</td><td>Meetwaarden en nummers.</td></tr>
+        <tr><td>.doc-muted / .doc-klein</td><td>Toelichting / kleinere tekst.</td></tr>
+        <tr><td>.doc-leeg</td><td>Ontbrekende waarde in een tabel of veld.</td></tr>
+        <tr><td>.doc-ph</td><td>Placeholder in een concept; mag niet in een definitieve versie staan.</td></tr>
+        <tr><td>.doc-screen-only / .doc-print-only</td><td>Alleen op scherm / alleen op papier.</td></tr>
+        <tr><td>.doc-tekst</td><td>Container voor opeenvolgende alinea's.</td></tr>
+        <tr><td>.doc-stack</td><td>Kinderen onder elkaar met vaste tussenruimte, bv. pill + lijst in een kaart.</td></tr>
+        <tr><td>.doc-break</td><td>Nieuwe afgedrukte pagina vanaf dit element.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="bijdragen">
+    <h2>Uitbreiden</h2>
+    <p>Nieuw component nodig? Bekijk eerst of een bestaand component met een toon of variant volstaat. Zo niet: voeg het toe in de laag <code>componenten</code> met alleen betekenistokens, documenteer het op deze pagina met een <code>data-code</code>-voorbeeld, beschrijf het in <code>DESIGNSYSTEM.md</code> en verhoog de versie in de kop van <code>documenten.css</code>. Projectspecifieke stijl blijft in het project zelf.</p>
+  </section>
+
+</main>
+</div>
+
+<script>
+// ─── Code uit de live voorbeelden halen ──────────────────────────────────────
+function dedent(s){
+  const lines = s.replace(/^\n+|\s+$/g,'').split('\n');
+  const ind = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
+  return lines.map(l => l.slice(ind)).join('\n');
+}
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+document.querySelectorAll('[data-code]').forEach(ex => {
+  const code = dedent(ex.innerHTML);
+  const box = document.createElement('div');
+  box.className = 'ds-code';
+  box.innerHTML = `<button type="button">Kopieer</button><pre>${esc(code)}</pre>`;
+  box.querySelector('button').addEventListener('click', e => {
+    navigator.clipboard?.writeText(code).then(() => {
+      e.target.textContent = 'Gekopieerd';
+      setTimeout(() => e.target.textContent = 'Kopieer', 1200);
+    }).catch(() => {});
+  });
+  ex.after(box);
+});
+
+// ─── Tokens tonen (waarden live uit de stylesheet) ──────────────────────────
+const PALET = ['navy','oranje','geel','groen','rood','blauw','zwart','wit'];
+const ACCENT = ['accent','accent-soft','accent-line','accent-ink','accent-on'];
+const NEUTRAAL = ['ink','ink-2','muted','faint','line-2','line','surface-2','surface','brand-2','on-dark-2','on-dark-3'];
+const STAPPEN = [['bg','12%','mix-bg','var(--wit)'],['lijn','30%','mix-line','var(--wit)'],['tekst','55%','mix-ink','var(--zwart)']];
+
+function tokenVal(el, n){ return getComputedStyle(el).getPropertyValue('--' + n).trim(); }
+
+// Werkelijke kleur van een gerenderd element als hex (ook voor color-mix-resultaten)
+function hexOf(el){
+  const c = getComputedStyle(el).backgroundColor;
+  let n = c.match(/[\d.]+/g).map(Number);
+  if (c.startsWith('color(')) n = n.slice(0,3).map(x => x * 255);
+  return '#' + n.slice(0,3).map(x => Math.round(x).toString(16).padStart(2,'0')).join('');
+}
+function fillHex(root){ root.querySelectorAll('[data-hex]').forEach(i => i.parentElement.querySelector('.v').textContent = hexOf(i)); }
+
+function renderSwatches(){
+  const palet = document.getElementById('sw-palet');
+  palet.innerHTML = PALET.map(n => `<div class="ds-swatch"><i data-hex style="background:var(--${n})"></i><div>
+      <div class="n">--${n}</div><div class="v"></div></div>
+      ${['zwart','wit'].includes(n) ? '' : `<div class="ds-steps">${STAPPEN.map(([lbl,,mix,base]) =>
+        `<span><i data-hex style="background:color-mix(in srgb,var(--${n}) var(--${mix}),${base})"></i><b>${lbl}</b><em class="v"></em></span>`).join('')}</div>`}</div>`).join('');
+  const simpel = n => `<div class="ds-swatch"><i data-hex style="background:var(--${n})"></i><div><div class="n">--${n}</div><div class="v"></div></div></div>`;
+  document.getElementById('sw-accent').innerHTML = ACCENT.map(simpel).join('');
+  document.getElementById('sw-neutraal').innerHTML = NEUTRAAL.map(simpel).join('');
+  fillHex(document.getElementById('kleur'));
+}
+
+function renderScales(){
+  const host = document.querySelector('.ds-main');
+  const fs = ['xs','s','base','l','xl'];
+  document.getElementById('type-scale').innerHTML = fs.map(k =>
+    `<div><span class="n">--fs-${k}</span><span class="v">${tokenVal(host,'fs-'+k)}</span>
+      <span style="font-size:var(--fs-${k});color:var(--ink);font-weight:${k === 'xl' ? 800 : 500}">Werkplekinstructiekaart</span></div>`).join('')
+    + `<div><span class="n">--font-mono</span><span class="v">Plex Mono</span><span class="doc-mono" style="color:var(--ink)">H314 · 070 245 245 · 5–25 °C</span></div>`;
+  document.getElementById('space-scale').innerHTML = ['sp-1','sp-2','sp-3','sp-4','sp-5','sp-6','gap-block','page-pad'].map(k =>
+    `<div><span class="n">--${k}</span><span class="v">${tokenVal(host,k)}</span><span><span class="ds-bar" style="display:block;width:var(--${k})"></span></span></div>`).join('');
+  document.getElementById('radius-scale').innerHTML = ['radius-s','radius','radius-pill'].map(k =>
+    `<div><span class="n">--${k}</span><span class="v">${tokenVal(host,k)}</span><span><span style="display:block;width:80px;height:34px;border:2px solid var(--accent);border-radius:var(--${k})"></span></span></div>`).join('');
+}
+
+// ─── Thema ──────────────────────────────────────────────────────────────────
+document.querySelectorAll('.ds-seg').forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  b.dataset.v ? document.body.setAttribute('data-thema', b.dataset.v) : document.body.removeAttribute('data-thema');
+  renderSwatches();
+}));
+
+renderSwatches();
+renderScales();
+</script>
+</body>
+</html>

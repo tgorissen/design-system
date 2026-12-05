@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huisstijl · voorbeeld</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="documenten.css">
+</head>
+<body>
+
+<!-- ═══ 1. Vaste A4-pagina · standaardthema ═══ -->
+<article class="doc-sheet">
+  <header class="doc-header">
+    <div class="doc-header__in">
+      <div class="doc-kicker">Werkplekinstructiekaart</div>
+      <div class="doc-title">
+        <div>
+          <h1>Componenten</h1>
+          <div class="doc-sub">Versie <strong>0.1</strong> · standaardthema</div>
+        </div>
+        <div class="doc-signal"><span class="doc-signal__k">Signaalwoord</span><span class="doc-signal__v">Gevaar</span></div>
+      </div>
+      <div class="doc-pills">
+        <span class="doc-pill doc-pill--ghost">Atelier B1</span>
+        <span class="doc-pill doc-pill--solid is-ok">Goedgekeurd</span>
+        <span class="doc-pill doc-pill--solid is-crit">Kritiek</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-body">
+    <div class="doc-split">
+      <div class="doc-media doc-media--contain"><i class="fa-solid fa-flask"></i><span class="doc-media__cap">Product</span></div>
+      <div class="doc-tekst">
+        <p>Lopende tekst in <strong>--ink-2</strong>. Nadruk krijgt de inktkleur. Velden die nog ingevuld moeten worden: <span class="doc-ph">naam leverancier</span>.</p>
+        <p class="doc-muted">Toelichting in gedempte kleur.</p>
+      </div>
+    </div>
+
+    <h2 class="doc-sec">Kerngegevens</h2>
+    <div class="doc-grid doc-grid--3">
+      <div class="doc-kv"><div class="doc-kv__k">Leverancier</div><div class="doc-kv__v">Voorbeeld nv</div></div>
+      <div class="doc-kv"><div class="doc-kv__k">Toepassing</div><div class="doc-kv__v">Reinigen</div></div>
+      <div class="doc-kv is-crit"><div class="doc-kv__k">Status</div><div class="doc-kv__v">Te herzien</div></div>
+    </div>
+
+    <h2 class="doc-sec">Kaarten</h2>
+    <div class="doc-grid doc-grid--3">
+      <div class="doc-card doc-card--tint doc-card--icoon"><span class="doc-icon"><i class="fa-solid fa-wind"></i></span><div><div class="doc-card__t">Ventileren</div><div class="doc-card__d">Werk in een goed verluchte ruimte. <span class="doc-code">P271</span></div></div></div>
+      <div class="doc-card doc-card--tint doc-card--icoon"><span class="doc-icon"><i class="fa-solid fa-hand"></i></span><div><div class="doc-card__t">Handschoenen</div><div class="doc-card__d">Nitril, EN 374.</div></div></div>
+      <div class="doc-card doc-card--icoon is-info"><span class="doc-icon"><i class="fa-solid fa-circle-info"></i></span><div><div class="doc-card__t">Met toon</div><div class="doc-card__d">Icoon volgt de toonklasse.</div></div></div>
+    </div>
+
+    <h2 class="doc-sec">Stappen</h2>
+    <div class="doc-steps">
+      <div class="doc-step"><div class="doc-step__n">01</div><div class="doc-step__t">Voorbereiden</div><div class="doc-step__d">PBM aantrekken.</div></div>
+      <div class="doc-steps__sep"></div>
+      <div class="doc-step"><div class="doc-step__n">02</div><div class="doc-step__t">Uitvoeren</div><div class="doc-step__d">Dun aanbrengen.</div></div>
+      <div class="doc-steps__sep"></div>
+      <div class="doc-step"><div class="doc-step__n">03</div><div class="doc-step__t">Afronden</div><div class="doc-step__d">Verpakking sluiten.</div></div>
+    </div>
+
+    <div class="doc-grid doc-grid--2 doc-grid--ruim">
+      <ul class="doc-list is-ok">
+        <li><span class="doc-icon doc-icon--s doc-icon--rond"><i class="fa-solid fa-check"></i></span>Wel: lijst met toon ok</li>
+        <li><span class="doc-icon doc-icon--s doc-icon--rond"><i class="fa-solid fa-check"></i></span>Tweede item</li>
+      </ul>
+      <ul class="doc-list is-crit">
+        <li><span class="doc-icon doc-icon--s doc-icon--rond"><i class="fa-solid fa-xmark"></i></span>Niet: lijst met toon crit</li>
+        <li><span class="doc-icon doc-icon--s doc-icon--rond"><i class="fa-solid fa-xmark"></i></span>Tweede item</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="doc-footer doc-footer--slank">
+    <div class="doc-footer__in"><div class="doc-footer__lijn"><span>HUISSTIJL · DOCUMENTEN</span><span>PAGINA 1/4</span></div></div>
+  </footer>
+</article>
+
+<!-- ═══ 2. Vaste A4-pagina · gevaar-thema ═══ -->
+<article class="doc-sheet" data-thema="gevaar">
+  <header class="doc-header">
+    <div class="doc-header__in">
+      <div class="doc-header__aside"><span class="doc-tile"><i class="fa-solid fa-skull-crossbones"></i></span><span class="doc-tile"><i class="fa-solid fa-fire"></i></span></div>
+      <div class="doc-kicker">Werkplekinstructiekaart</div>
+      <div class="doc-title"><h1>Gevaar-thema</h1></div>
+      <div class="doc-sub">Accent wordt geel · zwart-gele streep onder header en boven footer</div>
+    </div>
+  </header>
+
+  <main class="doc-body">
+    <h2 class="doc-sec">Callouts</h2>
+    <div class="doc-grid doc-grid--2">
+      <div class="doc-callout is-crit">
+        <div class="doc-callout__h"><i class="fa-solid fa-triangle-exclamation"></i>Bij incident</div>
+        <div class="doc-callout__item"><div>Bij inslikken: mond spoelen. <span class="doc-code">P301+P330</span></div><div class="doc-follow">Geen braken opwekken.</div></div>
+        <div class="doc-callout__item"><div>Bij contact met de ogen: spoelen. <span class="doc-code">P305</span></div></div>
+      </div>
+      <div class="doc-callout is-warn">
+        <div class="doc-callout__h"><i class="fa-solid fa-shield-halved"></i>Veiligheid</div>
+        <ul class="doc-bullets"><li>Buiten bereik van kinderen.</li><li>Niet mengen met zuren.</li><li>Verpakking gesloten houden.</li></ul>
+      </div>
+    </div>
+
+    <h2 class="doc-sec">Band</h2>
+    <div class="doc-band is-crit">
+      <div><span class="doc-icon doc-icon--s"><i class="fa-solid fa-eye"></i></span><div><strong>Ogen</strong><div class="doc-klein doc-muted">15 min spoelen.</div></div></div>
+      <div><span class="doc-icon doc-icon--s"><i class="fa-solid fa-hand"></i></span><div><strong>Huid</strong><div class="doc-klein doc-muted">Wassen met water.</div></div></div>
+      <div><span class="doc-icon doc-icon--s"><i class="fa-solid fa-lungs"></i></span><div><strong>Inademing</strong><div class="doc-klein doc-muted">Frisse lucht.</div></div></div>
+    </div>
+
+    <h2 class="doc-sec">H-zinnen</h2>
+    <div class="doc-deflist">
+      <div class="doc-deflist__row"><span class="doc-code">H314</span><span>Veroorzaakt ernstige brandwonden en oogletsel.</span></div>
+      <div class="doc-deflist__row"><span class="doc-code">H290</span><span>Kan bijtend zijn voor metalen.</span></div>
+    </div>
+
+    <h2 class="doc-sec">Kerngegevens</h2>
+    <div class="doc-grid doc-grid--4">
+      <div class="doc-kv"><div class="doc-kv__k">Opslag</div><div class="doc-kv__v doc-mono">5–25 °C</div></div>
+      <div class="doc-kv"><div class="doc-kv__k">Houdbaar</div><div class="doc-kv__v">24 mnd</div></div>
+      <div class="doc-kv"><div class="doc-kv__k">pH</div><div class="doc-kv__v doc-mono">12,5</div></div>
+      <div class="doc-kv"><div class="doc-kv__k">UFI</div><div class="doc-kv__v doc-mono doc-klein">XXXX-XXXX</div></div>
+    </div>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer__in">
+      <div class="doc-footer__grid">
+        <div><div class="doc-footer__naam">Organisatie</div><div class="doc-footer__tekst">Straat 1 · 1000 Gemeente</div><div class="doc-footer__klein">Disclaimer in kleine letters.</div></div>
+        <div><h4>Noodnummers</h4><div class="doc-footer__k">Antigifcentrum</div><div class="doc-footer__v">070 245 245</div></div>
+        <span class="doc-tile doc-tile--l"><i class="fa-solid fa-qrcode"></i></span>
+      </div>
+      <div class="doc-footer__lijn"><span>HUISSTIJL · DOCUMENTEN</span><span>PAGINA 2/4</span></div>
+    </div>
+  </footer>
+</article>
+
+<!-- ═══ 3. Vaste A4-pagina · gebod-thema ═══ -->
+<article class="doc-sheet" data-thema="gebod">
+  <header class="doc-header">
+    <div class="doc-header__in">
+      <div class="doc-header__aside"><span class="doc-tile"><i class="fa-solid fa-glasses"></i></span><span class="doc-tile"><i class="fa-solid fa-mitten"></i></span></div>
+      <div class="doc-kicker">Werkplekinstructiekaart</div>
+      <div class="doc-title"><h1>Gebod-thema</h1></div>
+      <div class="doc-sub">Accent wordt blauw · effen blauwe band</div>
+    </div>
+  </header>
+
+  <main class="doc-body">
+    <h2 class="doc-sec">Verplichte beschermingsmiddelen</h2>
+    <div class="doc-grid doc-grid--3">
+      <div class="doc-card doc-card--tint doc-card--icoon"><span class="doc-icon"><i class="fa-solid fa-glasses"></i></span><div><div class="doc-card__t">Veiligheidsbril</div><div class="doc-card__d">EN 166, met zijkappen.</div></div></div>
+      <div class="doc-card doc-card--tint doc-card--icoon"><span class="doc-icon"><i class="fa-solid fa-mitten"></i></span><div><div class="doc-card__t">Handschoenen</div><div class="doc-card__d">Nitril, EN 374.</div></div></div>
+      <div class="doc-card doc-card--tint doc-card--icoon"><span class="doc-icon"><i class="fa-solid fa-head-side-mask"></i></span><div><div class="doc-card__t">Stofmasker</div><div class="doc-card__d">FFP2 bij schuren.</div></div></div>
+    </div>
+
+    <h2 class="doc-sec">Werkwijze</h2>
+    <div class="doc-steps">
+      <div class="doc-step"><div class="doc-step__n">01</div><div class="doc-step__t">Controleer</div><div class="doc-step__d">PBM onbeschadigd.</div></div>
+      <div class="doc-steps__sep"></div>
+      <div class="doc-step"><div class="doc-step__n">02</div><div class="doc-step__t">Draag</div><div class="doc-step__d">Tijdens het hele werk.</div></div>
+      <div class="doc-steps__sep"></div>
+      <div class="doc-step"><div class="doc-step__n">03</div><div class="doc-step__t">Berg op</div><div class="doc-step__d">Schoon en droog.</div></div>
+    </div>
+
+    <h2 class="doc-sec">Kerngegevens</h2>
+    <div class="doc-grid doc-grid--3">
+      <div class="doc-kv"><div class="doc-kv__k">Geldt voor</div><div class="doc-kv__v">Alle cursisten</div></div>
+      <div class="doc-kv"><div class="doc-kv__k">Zone</div><div class="doc-kv__v">Atelier B1</div></div>
+      <div class="doc-kv"><div class="doc-kv__k">Controle</div><div class="doc-kv__v">Lesgever</div></div>
+    </div>
+  </main>
+
+  <footer class="doc-footer doc-footer--slank">
+    <div class="doc-footer__in"><div class="doc-footer__lijn"><span>HUISSTIJL · DOCUMENTEN</span><span>PAGINA 3/4</span></div></div>
+  </footer>
+</article>
+
+<!-- ═══ 4. Vaste A4-pagina · verbod-thema ═══ -->
+<article class="doc-sheet" data-thema="verbod">
+  <header class="doc-header">
+    <div class="doc-header__in">
+      <div class="doc-kicker">Werkplekinstructiekaart</div>
+      <div class="doc-title">
+        <h1>Verbod-thema</h1>
+        <div class="doc-signal"><span class="doc-signal__k">Toegang</span><span class="doc-signal__v">Verboden</span></div>
+      </div>
+      <div class="doc-sub">Accent wordt rood · rood-witte band</div>
+    </div>
+  </header>
+
+  <main class="doc-body">
+    <h2 class="doc-sec">Niet toegestaan</h2>
+    <ul class="doc-list is-crit">
+      <li><span class="doc-icon doc-icon--s doc-icon--rond"><i class="fa-solid fa-xmark"></i></span>Open vuur of roken in de werkplaats</li>
+      <li><span class="doc-icon doc-icon--s doc-icon--rond"><i class="fa-solid fa-xmark"></i></span>Machines bedienen zonder instructie</li>
+      <li><span class="doc-icon doc-icon--s doc-icon--rond"><i class="fa-solid fa-xmark"></i></span>Eten of drinken aan de werkpost</li>
+    </ul>
+
+    <h2 class="doc-sec">Waarom</h2>
+    <div class="doc-callout">
+      <div class="doc-callout__h"><i class="fa-solid fa-circle-info"></i>Toelichting</div>
+      <div class="doc-tekst"><p>Neutrale callout zonder toon: het accent draagt de structuur, de rode toon blijft voorbehouden aan de verboden zelf.</p></div>
+    </div>
+
+    <h2 class="doc-sec">Bij overtreding</h2>
+    <div class="doc-band">
+      <div><span class="doc-icon doc-icon--s"><i class="fa-solid fa-hand"></i></span><div><strong>Stop</strong><div class="doc-muted">Werk onmiddellijk stilleggen.</div></div></div>
+      <div><span class="doc-icon doc-icon--s"><i class="fa-solid fa-user-tie"></i></span><div><strong>Meld</strong><div class="doc-muted">Aan de lesgever.</div></div></div>
+      <div><span class="doc-icon doc-icon--s"><i class="fa-solid fa-file-pen"></i></span><div><strong>Registreer</strong><div class="doc-muted">Incidentformulier.</div></div></div>
+    </div>
+  </main>
+
+  <footer class="doc-footer doc-footer--slank">
+    <div class="doc-footer__in"><div class="doc-footer__lijn"><span>HUISSTIJL · DOCUMENTEN</span><span>PAGINA 4/4</span></div></div>
+  </footer>
+</article>
+
+<!-- ═══ 5. Doorlopend document · risicoanalyse-tabel ═══ -->
+<article class="doc-flow doc-screen-only" style="--flow-max:420mm">
+  <header class="doc-header">
+    <div class="doc-header__in">
+      <div class="doc-kicker">Risico-overzicht onderwijsactiviteit</div>
+      <div class="doc-title"><h1>Doorlopend document</h1></div>
+      <div class="doc-sub">.doc-flow · hoogte volgt de inhoud · sticky tabelkop</div>
+    </div>
+  </header>
+  <main class="doc-body">
+    <div class="doc-grid doc-grid--4 doc-grid--stretch">
+      <div class="doc-kv doc-kv--outline"><div class="doc-kv__k">Totaal</div><div class="doc-kv__v doc-kv__v--groot">35</div><div class="doc-kv__d">Unieke risico's</div></div>
+      <div class="doc-kv doc-kv--outline is-crit"><div class="doc-kv__k">Hoog</div><div class="doc-kv__v doc-kv__v--groot">6</div><div class="doc-kv__d">Verhoogd of ernstig</div></div>
+      <div class="doc-kv doc-kv--outline is-warn"><div class="doc-kv__k">Middel</div><div class="doc-kv__v doc-kv__v--groot">17</div><div class="doc-kv__d">Matig of groot</div></div>
+      <div class="doc-kv doc-kv--outline is-ok"><div class="doc-kv__k">Laag / onbekend</div><div class="doc-kv__v doc-kv__v--groot">12</div><div class="doc-kv__d">Laag of niet ingevuld</div></div>
+    </div>
+
+    <table class="doc-table doc-table--sticky">
+      <thead><tr><th style="width:4%">#</th><th style="width:14%">Illustratie</th><th>Risico</th><th>Omschrijving</th><th style="width:14%">Niveau</th></tr></thead>
+      <tbody>
+        <tr class="doc-table__groep"><td colspan="5">Mechanische gevaren <span class="doc-muted">(2 risico's)</span></td></tr>
+        <tr><td>1</td><td><div class="doc-media"><span>(Geen illustratie)</span></div></td><td><strong>Snijden aan handgereedschap</strong><div class="doc-muted">Mes, cutter</div></td><td>Voorbeeldtekst.</td><td><span class="doc-pill is-crit">Hoog</span></td></tr>
+        <tr><td>2</td><td><div class="doc-media"><span>(Geen illustratie)</span><span class="doc-media__meer">+2</span></div></td><td><strong>Knellen</strong></td><td><span class="doc-leeg">Niet ingevuld</span></td><td><span class="doc-pill is-warn">Middel</span></td></tr>
+      </tbody>
+    </table>
+  </main>
+</article>
+
+</body>
+</html>
