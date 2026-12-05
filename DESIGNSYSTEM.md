@@ -13,17 +13,38 @@ Gedeelde huisstijl voor alle afdrukbare HTML-documenten uit de AI-projecten
 
 ## Gebruik in een project
 
+Elk project linkt naar de **online versie**; nooit een kopie van de stijl of
+een pad naar deze map. Zo werkt de opmaak overal (ook in een kopie, een bijlage
+of een voorbeeldvenster) en volgen alle projecten automatisch elke wijziging.
+
 ```html
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="../Huisstijl/documenten.css">
+<link rel="stylesheet" href="https://tgorissen.github.io/design-system/documenten.css">
 <!-- alleen bij een ander formaat dan A4 staand, marge 0: -->
 <style>@page { size: A3 landscape; margin: 12mm; }</style>
 ```
 
 Thema: `data-thema="gevaar"`, `"gebod"` of `"verbod"` op `html`, `body` of één `.doc-sheet`.
 
+## Publicatie en versiebeheer
+
+| | |
+|---|---|
+| Repository | https://github.com/tgorissen/design-system (openbaar) |
+| Online | https://tgorissen.github.io/design-system/ — stylesheet: `documenten.css` |
+| Bron | deze map (`AI/Huisstijl`); `backups/` gaat niet mee online |
+
+Bijwerken: wijzig in deze map, verhoog de versie (zie "Uitbreiden"), dan
+`git add -A && git commit -m "…" && git push`. GitHub Pages zet de nieuwe versie
+binnen een à twee minuten online; elk project volgt vanzelf. Een wijziging aan
+de stylesheet raakt dus meteen alle documenten: controleer `designsystem.html`
+en `voorbeeld.html` visueel vóór de push.
+
 ## Regels
 
+0. **Nooit kopiëren.** Geen stijldefinities of tokenblokken uit
+   `documenten.css` overnemen in een project; altijd linken naar de online
+   versie. Projectcss bevat alleen wat projecteigen is, met tokens.
 1. **Geen eigen kleuren, lettergroottes of afrondingen.** Geen hexwaarden,
    pt/px-groottes of radius-waarden in project- of componentcss; alleen de
    tokens hieronder. Nieuwe tinten ontstaan nooit los, enkel via de mengstappen.
@@ -207,7 +228,9 @@ Projectcss in `template.html`, uitsluitend met tokens:
 - **v0.6.1** (2026-12-05) — fout rechtgezet: de zebrastreep van `.doc-table`
   (`tr:nth-child(even)`) woog zwaarder dan `.doc-table__groep`, waardoor elke
   tweede groepsrij grijs werd i.p.v. accenttint. De zebrastreep staat nu in
-  `:where()`. RA-viewer (Rik) omgezet naar het systeem.
+  `:where()`. RA-viewer (Rik) omgezet naar het systeem. Online via GitHub Pages
+  (tgorissen/design-system); Rik en Vic linken naar de online stylesheet.
+  Pictogrammen en logo voor de voorbeeldpagina's staan nu in `assets/`.
 
 - **v0.6** (2026-12-03) — signaalkleuren naar de huisstijltinten: blauw
   `#004164`, rood `#962328`, geel `#f5c33c`. Lettertype IBM Plex Sans i.p.v.
@@ -241,4 +264,5 @@ Projectcss in `template.html`, uitsluitend met tokens:
 
 ## Nog te doen
 
+- Xeno: de htmlfiches-prototypes (`prototype-v4` … `v6`) bevatten een eigen kopie van de tokens; omzetten naar de online stylesheet.
 - Projectspecifieke delen van de oudere VIK-css (GHS-tegels, H/P-koppeling) beoordelen op opname.
