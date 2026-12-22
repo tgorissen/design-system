@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   HUISSTIJL · DOCUMENTEN — designsystem v0.7
+   HUISSTIJL · DOCUMENTEN — designsystem v0.8
    Richtlijnen: DESIGNSYSTEM.md · Visuele referentie: designsystem.html
 
    Cascadelagen (later wint, ongeacht specificiteit):
@@ -68,6 +68,7 @@
     --fs-l:12pt;     /* waarden, signaalwoord, afzender, iconen */
     --fs-xl:24pt;    /* documenttitel, grote getallen, stapnummers */
     --lh:1.45; --lh-tight:1.35;
+    --raster:11pt;   /* vaste regelhoogte in tabellen: elke tekstregel in een rij valt op hetzelfde raster */
 
     /* 6. Ruimte en vorm — twee afrondingen + pil */
     --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:36px;
@@ -136,6 +137,9 @@
   body{
     margin:0; background:var(--page-bg); color:var(--ink-2);
     font-family:var(--font); font-size:var(--fs-base); line-height:var(--lh);
+    /* Woordafbreking volgens de taal van <html lang> (nl); lange reeksen zonder
+       afbreekpunt (CAS-nummers, URL's) breken af in plaats van uit de cel te lopen */
+    hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word;
   }
   h1,h2,h3,h4,p,figure,blockquote{ margin:0; }
   h1,h2,h3,h4{ color:var(--ink); font-size:inherit; }
@@ -300,18 +304,43 @@
     border:1px solid var(--line-2); padding:var(--sp-2);
     font-size:var(--fs-xs); font-weight:700; letter-spacing:.06em; text-transform:uppercase;
   }
-  .doc-table td{ border:1px solid var(--line); padding:var(--sp-2); vertical-align:top; line-height:var(--lh-tight); background:var(--surface); }
+  .doc-table td{ border:1px solid var(--line); padding:var(--sp-2); vertical-align:top; line-height:var(--raster); background:var(--surface); }
+  /* Regelraster: alle tekst in een cel op --raster, ongeacht de lettergrootte; lijsten zonder
+     tussenruimte; een pil beslaat precies twee rasterregels (hoogte + marge) */
+  .doc-table td :where(*){ line-height:inherit; }
+  .doc-table td .doc-bullets{ gap:0; }
+  .doc-table td .doc-bullets > li{ line-height:var(--raster); }
+  .doc-table td .doc-pill{ line-height:var(--raster); vertical-align:top; margin-block:calc((var(--raster) - 8px) / 2); }
   /* :where() houdt de zebrastreep licht, zodat een groepsrij (__groep) altijd voorrang krijgt */
   .doc-table tbody tr:where(:nth-child(even)) td{ background:var(--surface-2); }
   .doc-table .doc-table__groep td{
     background:var(--accent-soft); color:var(--ink); font-weight:800;
     border-top:2px solid var(--accent-line); padding:9px var(--sp-2);
   }
-  @media screen{ .doc-table--sticky thead th{ position:sticky; top:0; z-index:2; } }
+  /* Plakkende kop: in border-collapse horen randen bij de tabel, niet bij de cel. Een plakkende cel
+     zou zonder randen meeschuiven (de inhoud eronder schemert door de kieren). Daarom tekent de
+     plakkende kopcel haar eigen randen als binnenschaduw en heeft ze zelf geen rand. */
+  @media screen{
+    .doc-table--sticky thead th{
+      position:sticky; top:0; z-index:2; border:0;
+      box-shadow:inset 0 1px 0 var(--line-2), inset -1px 0 0 var(--line-2), inset 0 -1px 0 var(--line-2);
+    }
+    .doc-table--sticky thead th:first-child{
+      box-shadow:inset 1px 0 0 var(--line-2), inset 0 1px 0 var(--line-2), inset -1px 0 0 var(--line-2), inset 0 -1px 0 var(--line-2);
+    }
+  }
   @media print{
     .doc-table thead{ display:table-header-group; }
     .doc-table tr{ break-inside:avoid; }
   }
+
+  /* Meter: waarde op een vijfpuntsschaal als lengte, zonder kleur of woord.
+     <span class="doc-meter"><i data-aan></i><i data-aan></i><i data-aan></i><i></i><i></i></span>
+     Standaard lichtgrijs; --sterk donkerder (tussenresultaat); met een toon in de toonkleur. */
+  .doc-meter{ display:inline-flex; gap:calc(var(--sp-1) / 2); vertical-align:middle; }
+  .doc-meter > i{ flex:none; width:var(--sp-2); height:calc(var(--sp-1) * 1.5); border-radius:calc(var(--radius-s) / 2); background:var(--line); }
+  .doc-meter > i[data-aan]{ background:var(--tone,var(--faint)); }
+  .doc-meter--sterk > i[data-aan]{ background:var(--tone,var(--ink-2)); }
 
   /* Code-tekstrijen */
   .doc-deflist{ border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }

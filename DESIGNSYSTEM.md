@@ -1,4 +1,4 @@
-# Designsystem documenten — v0.7
+# Designsystem documenten — v0.8
 
 Gedeelde huisstijl voor alle afdrukbare HTML-documenten uit de AI-projecten
 (werkplekinstructiekaarten, risicoanalyses, rapporten, samenvattingen).
@@ -154,6 +154,7 @@ toe met één tokenregel in de laag `tokens`; het decor werkt automatisch.
 | Lijsten | `doc-list` + toon, `doc-bullets` | Wel/niet, opsomming |
 | Datatabel | `doc-table` (`--sticky`), `doc-table__groep` | Gestructureerde gegevens |
 | Coderijen | `doc-deflist`, `__row` | H/P-zinnen, specificaties |
+| Meter | `doc-meter` (`--sterk`) + optioneel `is-schaal-n` | Waarde op een vijfpuntsschaal als lengte: vijf blokjes, `data-aan` op de gevulde |
 | Callout | `doc-callout` + toon, `__h`, `__item`, `doc-follow` | Veiligheid, incident, opmerking |
 | Band | `doc-band` + toon | Reeks gelijke vakken (EHBO, opslag) |
 | Media | `doc-media` (`--contain`), `__cap`, `__meer` | Altijd vierkante afbeelding |
@@ -230,6 +231,13 @@ Projectcss in `template.html`, uitsluitend met tokens:
 
 ## Versies
 
+- **v0.8** (2026-12-05) — component `doc-meter`: vijfpuntswaarde als lengte
+  (grijs, `--sterk` voor een tussenresultaat, toon optioneel). Voor dichte
+  overzichten waar kleur of woorden per waarde te druk worden.
+  Aangevuld op 07/12 en 08/12: vaste regelhoogte in tabellen (`--raster`),
+  woordafbreking op `body` en randen van de plakkende tabelkop.
+  Online sinds 22/12/2026. Werkplekinstructiekaart (Xeno) omgezet naar het systeem.
+
 - **v0.7** (2026-12-05) — vijfpuntsschaal `is-schaal-1` … `is-schaal-5`
   (lichtgrijs, groen, geel, oranje, rood) voor risiconiveau en de
   inschalingsfactoren. Vervangt de vertaling hoog/middel/laag per project.
@@ -273,5 +281,4 @@ Projectcss in `template.html`, uitsluitend met tokens:
 
 ## Nog te doen
 
-- Xeno: de htmlfiches-prototypes (`prototype-v4` … `v6`) bevatten een eigen kopie van de tokens; omzetten naar de online stylesheet.
 - Projectspecifieke delen van de oudere VIK-css (GHS-tegels, H/P-koppeling) beoordelen op opname.
