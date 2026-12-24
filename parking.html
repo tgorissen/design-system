@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parking – visualisaties van een risiconiveau</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.61.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="documenten.css">
+  <style>
+    /* Parking: ideeën die (nog) niet in het systeem zitten. Deze css staat daarom hier en niet in
+       documenten.css. Alleen tokens, voorvoegsel pk-. */
+    @page { size: A3 landscape; margin: 12mm; }
+    body { background: var(--surface); }
+    .pk { max-width: 1340px; margin: 0 auto; padding: var(--sp-6) var(--sp-5) 80px; }
+    .pk > h1 { font-size: var(--fs-xl); line-height: 1.1; }
+    .pk > p { max-width: 80ch; margin-top: var(--sp-3); }
+    .pk > .doc-zin { max-width: none; padding: var(--sp-2) var(--sp-3); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); }
+    .pk-balk { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: end; margin: var(--sp-5) 0;
+               padding: var(--sp-3) var(--sp-4); background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius); }
+    .pk-balk label { display: grid; gap: 2px; font-size: var(--fs-s); color: var(--muted); }
+    .pk-balk select { min-height: 32px; padding: 0 var(--sp-2); border: 1px solid var(--line-2); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-base); }
+    .pk-balk select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .pk-idee { margin-top: var(--sp-6); break-inside: avoid; }
+    .pk-idee h2 { font-size: var(--fs-l); }
+    .pk-idee > p { max-width: 90ch; margin: 2px 0 var(--sp-3); color: var(--muted); }
+    .pk-vlak { overflow-x: auto; padding: var(--sp-3); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); font-size: var(--fs-s); line-height: var(--raster); color: var(--muted); }
+    .pk-vlak.is-smal { width: max-content; max-width: 100%; background: var(--surface); }
+    .pk-vlak.is-smal > * { width: 275px; }
+    .pk-vlak small { font-size: var(--fs-xs); }
+    .pk-f strong { margin-left: 3px; }
+    .pk-vlak :is(.pk-f strong, .pk-v) { color: var(--tone-ink); }
+    .pk-licht { border-color: var(--line-2); }
+    .pk-licht .doc-label__naam { color: var(--muted); }
+    .pk-licht .doc-label__waarde { background: var(--tone-bg); font-weight: 500; }
+    .pk-licht .doc-label__waarde::before, .pk-licht .doc-label__waarde::after { border-color: var(--line-2); }
+    .pk-rij { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+    .pk-pijl { color: var(--ink); font-weight: 700; }
+    /* vakken */
+    .pk-vak { display: inline-flex; align-items: center; gap: var(--sp-3); padding: 7px var(--sp-3) 7px 7px; background: var(--surface); border-radius: var(--radius); }
+    .pk-vak .pk-vak { padding: 3px var(--sp-3) 3px 3px; background: var(--line); }
+    .pk-kaarten { display: grid; grid-template-columns: 410px 510px max-content; gap: var(--sp-2); }
+    /* tegels en mozaiek */
+    .pk-t { display: flex; flex-direction: column; justify-content: center; padding: 3px 10px; border-radius: var(--radius-label); color: var(--tone-ink); }
+    .pk-t small { color: var(--ink-2); } .pk-t.is-een { display: block; }
+    .pk-t.is-vol { background: var(--tone-line); } .pk-t.is-zacht { background: var(--tone-bg); } .pk-t.is-wit { background: var(--surface); }
+    .pk-nest { display: inline-flex; align-items: center; gap: var(--sp-1); padding: var(--sp-1); border-radius: var(--radius); background: var(--tone-bg); }
+    .pk-nest .pk-nest { background: var(--tone-line); }
+    .pk-moz { display: grid; gap: 2px; border-radius: var(--radius); overflow: hidden; min-width: 900px; grid-template-columns: 1.35fr 1fr 1fr 8px 1fr; grid-template-rows: repeat(3, 21px); }
+    .pk-moz .pk-t { border-radius: 0; }
+    .pk-moz.is-hoog { min-width: 0; grid-template-columns: 86px 1fr 1.15fr; grid-template-rows: none; } .pk-moz.is-hoog .pk-t { padding: var(--sp-1) 6px; }
+    .pk-tree { display: flex; gap: 6px; min-width: 900px; }
+    .pk-tree div { min-width: 0; } .pk-blok { padding: 2px 3px 3px; border-radius: var(--radius-label); background: var(--tone-line); color: var(--tone-ink); }
+    .pk-blok .pk-blok { box-shadow: 0 0 0 1.5px var(--surface); }
+    .pk-kop { padding: 1px 6px 2px; white-space: nowrap; } .pk-tree .pk-rijtje { display: flex; gap: 3px; }
+    .pk-blad { display: flex; align-items: center; padding: 3px 6px; overflow: hidden; border-radius: var(--radius-s); background: var(--surface); color: var(--tone-ink); white-space: nowrap; }
+    .pk-blad b, .pk-t.is-een b { margin-left: 3px; }
+    /* vak in vak */
+    .pk-doos { padding: var(--sp-1) var(--sp-2); border-radius: var(--radius); background: var(--tone-bg); color: var(--ink-2); }
+    .pk-doos + .pk-doos { margin-top: calc(var(--raster) - 8px); }
+    .pk-doos .pk-doos { margin: calc(var(--raster) - 9px) 0; padding-block: 9px; background: var(--surface); }
+    .pk-doos p { display: flex; justify-content: space-between; gap: var(--sp-2); } .pk-doos p b { color: var(--tone-ink); } .pk-doos .is-kop { color: var(--ink); font-weight: 700; }
+    /* boom */
+    .pk-boom ul { margin: 0; padding: 0; list-style: none; } .pk-boom .doc-label { position: relative; z-index: 1; margin-bottom: 9px; vertical-align: top; }
+    .pk-boom li { position: relative; padding-left: 18px; }
+    .pk-boom li::before { content: ""; position: absolute; left: 7px; top: -9px; bottom: 0; border-left: 1px solid var(--line-2); }
+    .pk-boom li:last-child::before { bottom: auto; height: 19px; }
+    .pk-boom li::after { content: ""; position: absolute; left: 7px; top: 10px; width: 11px; border-top: 1px solid var(--line-2); }
+    /* meters, vragen, svg */
+    .pk-meters { display: grid; grid-template-columns: max-content max-content 1fr; gap: 0 var(--sp-2); align-items: center; }
+    .pk-vraag { padding: 0 18px 0 var(--sp-3); border-left: 1px solid var(--line-2); } .pk-vraag:first-child { padding-left: 0; border: 0; } .pk-vraag > span { display: flex; width: max-content; margin-top: var(--sp-1); }
+    .pk-svg { display: block; font-family: var(--font); font-size: var(--fs-s); } .pk-svg text { fill: var(--ink-2); } .pk-svg .v { fill: var(--tone-ink); font-weight: 700; }
+    .pk-svg .m { fill: var(--tone-line); } .pk-svg .d { fill: var(--tone); }
+    .pk-svg .gekozen { stroke: var(--ink); stroke-width: 2; } .pk-svg .lijn { fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linejoin: round; } .pk-svg .wit { fill: var(--surface); }
+    .pk-svg .rand { stroke: var(--surface); stroke-width: 1.5; }
+    .pk-zon { display: flex; align-items: center; gap: var(--sp-3); } .pk-zon p { padding-left: 13px; }
+    .pk-zon p::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 5px 0 -13px; border-radius: 2px; background: var(--tone-line); box-shadow: inset 0 0 0 1px var(--tone-rand); }
+    .pk-mats { display: flex; gap: var(--sp-6); } .pk-mat { display: flex; align-items: center; gap: var(--sp-3); white-space: nowrap; } .pk-mat .is-uit { margin-top: var(--sp-1); color: var(--ink); font-weight: 700; }
+    @media print { .pk-balk { display: none; } .pk-vlak { overflow: visible; } }
+  </style>
+</head>
+<body>
+<main class="pk">
+  <h1>Parking: het risiconiveau in beeld</h1>
+  <p>Ideeën om later uit te werken, bijvoorbeeld voor een presentatie. Ze horen niet bij het systeem: in de RA-viewer geldt de zin (component <span class="doc-mono">doc-zin</span>). Kies hieronder zelf de waarden; elke figuur past zich aan. De voorbeelden zijn verzonnen.</p>
+  <div class="pk-balk" id="balk"></div>
+  <p class="doc-zin" id="zin"></p>
+  <div id="ideeen"></div>
+</main>
+<script>
+// Schalen zoals in Airtable (basis RISICOANALYSE). Elke stap loopt via dezelfde risicograaf op de som.
+const S = { Blootgestelden: ['Zeer weinig', 'Weinig', 'Enkele', 'Veel', 'Zeer veel'],
+  Periode: ['Incidenteel', 'Kortstondig', 'Beperkt', 'Regelmatig', 'Voortdurend'],
+  Omstandigheden: ['Gunstig', 'Overwegend gunstig', 'Normaal', 'Ongunstig', 'Zeer ongunstig'],
+  Ernst: ['Zeer klein', 'Klein', 'Matig', 'Groot', 'Zeer groot'] };
+const N = S.Ernst;
+const graaf = s => (s < 4 ? 1 : s < 6 ? 2 : s === 6 ? 3 : s === 7 ? 4 : 5);
+const x = { Blootgestelden: 3, Periode: 4, Omstandigheden: 4, Ernst: 4 };
+const w = a => (S[a] || N)[x[a] - 1], k = a => w(a).toLowerCase(), t = a => `is-schaal-${x[a]}`;
+
+const lab = (a, licht = false) => `<span class="doc-label ${t(a)}${licht ? ' pk-licht' : ''}"><span class="doc-label__naam">${a}</span><span class="doc-label__waarde">${w(a)}</span></span>`;
+const fac = a => `<span class="pk-f ${t(a)}">${a} <strong>${w(a)}</strong></span>`;
+const teg = (a, soort, een = false, st = '') => `<div class="pk-t ${t(a)} is-${soort}${een ? ' is-een' : ''}" style="${st}">${een ? `${a} <b>${k(a)}</b>` : `<small>${a}</small><b>${w(a)}</b>`}</div>`;
+const pl = (kol, rij) => `grid-column:${kol};grid-row:${rij}`;
+const svg = (b, h, inh) => `<svg class="pk-svg" width="${b}" height="${h}" viewBox="0 0 ${b} ${h}">${inh}</svg>`;
+
+function boog(r0, r1, a0, a1, a) {
+  const p = (r, h) => `${(57 + r * Math.sin(h)).toFixed(2)} ${(57 - r * Math.cos(h)).toFixed(2)}`, g = a1 - a0 > Math.PI ? 1 : 0;
+  return `<path class="m rand ${t(a)}" d="M${p(r0, a0)}L${p(r1, a0)}A${r1} ${r1} 0 ${g} 1 ${p(r1, a1)}L${p(r0, a1)}A${r0} ${r0} 0 ${g} 0 ${p(r0, a0)}Z"/>`;
+}
+function matrix(v, h, u) {
+  let c = '';
+  for (let i = 1; i <= 5; i++) for (let j = 1; j <= 5; j++) {
+    const aan = i === x[v] && j === x[h];
+    c += `<rect class="${aan ? 'd gekozen' : 'm'} is-schaal-${graaf(i + j)}" x="${(j - 1) * 13 + 2}" y="${(5 - i) * 13 + 2}" width="12" height="12" rx="2"/>`;
+  }
+  return `<div class="pk-mat">${svg(68, 68, c)}<div><p>${fac(v)}</p><p>${fac(h)}</p><p class="is-uit">${fac(u)}</p></div></div>`;
+}
+function stroom() {
+  const K = 4, P = { Blootgestelden: [215, 12], Periode: [215, 34], Omstandigheden: [215, 58], Blootstelling: [480, 23], Kans: [780, 38], Ernst: [780, 72], Risico: [1080, 54] };
+  let o = '', n = '';
+  const lint = (x0, y0, h0, x1, y1, h1, a) => { const m = (x0 + x1) / 2;
+    o += `<path class="m ${t(a)}" d="M${x0} ${y0 - h0 / 2}C${m} ${y0 - h0 / 2} ${m} ${y1 - h1 / 2} ${x1} ${y1 - h1 / 2}V${y1 + h1 / 2}C${m} ${y1 + h1 / 2} ${m} ${y0 + h0 / 2} ${x0} ${y0 + h0 / 2}Z"/>`; };
+  for (const [u, p, q] of [['Blootstelling', 'Blootgestelden', 'Periode'], ['Kans', 'Blootstelling', 'Omstandigheden'], ['Risico', 'Kans', 'Ernst']]) {
+    const [X, Y] = P[u], H = x[u] * K, h1 = H * x[p] / (x[p] + x[q]), h2 = H - h1;
+    lint(P[p][0] + 5, P[p][1], x[p] * K, X, Y - H / 2 + h1 / 2, h1, p); lint(P[q][0] + 5, P[q][1], x[q] * K, X, Y + H / 2 - h2 / 2, h2, q);
+  }
+  for (const [a, [X, Y]] of Object.entries(P)) {
+    o += `<rect class="d ${t(a)}" x="${X}" y="${Y - x[a] * K / 2}" width="5" height="${x[a] * K}" rx="2"/>`;
+    n += `<text x="${X === 215 ? X - 8 : X + 11}" y="${Y + 3.8}" text-anchor="${X === 215 ? 'end' : 'start'}">${a} <tspan class="v ${t(a)}">${k(a)}</tspan></text>`;
+  }
+  return svg(1210, 84, o + n);
+}
+function profiel() {
+  const A = ['Blootgestelden', 'Periode', 'Blootstelling', 'Omstandigheden', 'Kans', 'Ernst', 'Risico'], y = n => 24.5 + (5 - n) * 13;
+  let o = [1, 2, 3, 4, 5].map(n => `<rect class="m is-schaal-${n}" opacity=".55" x="0" y="${18 + (5 - n) * 13}" width="1210" height="12"/>`).join('');
+  o += `<polyline class="lijn" points="${A.map((a, i) => `${8 + i * 172},${y(x[a])}`).join(' ')}"/>`;
+  A.forEach((a, i) => { const X = 8 + i * 172, u = !S[a];
+    o += `<text x="${X - 6}" y="11"${u ? ' font-weight="700"' : ''}>${a}</text><circle class="d rand ${t(a)}" cx="${X}" cy="${y(x[a])}" r="${u ? 5.5 : 4}"/>
+      <rect class="wit" x="${X + 9}" y="${y(x[a]) - 6.5}" width="${w(a).length * 6 + 8}" height="13" rx="3"/><text class="v ${t(a)}" x="${X + 13}" y="${y(x[a]) + 3.8}">${w(a)}</text>`; });
+  return svg(1210, 84, o);
+}
+const doosRij = (a, kop) => `<p class="${t(a)}${kop ? ' is-kop' : ''}"><span>${a}</span><b>${w(a)}</b></p>`;
+const F = ['Blootgestelden', 'Periode'];
+
+const IDEEEN = [
+  ['Vakken', 'Favoriet. Wat in een vak zit, bepaalt de waarde vooraan in dat vak. Rustig, zonder randen.', '', () =>
+    `<div class="pk-rij"><div class="pk-vak">${lab('Kans')}<div class="pk-vak">${lab('Blootstelling')}${F.map(fac).join('')}</div>${fac('Omstandigheden')}</div><div class="pk-vak">${lab('Ernst')}</div></div>`],
+  ['Vak in vak, staand', 'Dezelfde ouder-kindrelatie in een smalle kolom, met de waarden rechts uitgelijnd zoals op een rekening. Goed om veel risico\'s snel te vergelijken.', 'is-smal', () =>
+    `<div><div class="pk-doos ${t('Kans')}">${doosRij('Kans', 1)}<div class="pk-doos">${doosRij('Blootstelling', 1)}${F.map(a => doosRij(a)).join('')}</div>${doosRij('Omstandigheden')}</div><div class="pk-doos ${t('Ernst')}">${doosRij('Ernst', 1)}</div></div>`],
+  ['Drie risicomatrices', 'De echte rekenregel: twee waarden kruisen, de uitkomst gaat mee naar de volgende matrix. De eerste waarde lees je verticaal, de tweede horizontaal. Je ziet ook hoe dicht je bij een lager niveau zit.', '', () =>
+    `<div class="pk-mats">${matrix('Blootgestelden', 'Periode', 'Blootstelling')}${matrix('Blootstelling', 'Omstandigheden', 'Kans')}${matrix('Kans', 'Ernst', 'Risico')}</div>`],
+  ['Treemap', 'Vakken in vakken, met de breedte volgens de stap. Let op: de vakken vullen altijd de volle breedte. Vergelijk breedtes dus alleen binnen een risico, nooit tussen risico\'s.', '', () => {
+    const blad = a => `<div class="pk-blad ${t(a)}" style="flex:${x[a]} 1 0">${a} <b>${k(a)}</b></div>`, kop = a => `<div class="pk-kop">${a} <b>${k(a)}</b></div>`;
+    const bl = x.Blootgestelden + x.Periode;
+    return `<div class="pk-tree"><div class="pk-blok ${t('Kans')}" style="flex:${bl + x.Omstandigheden} 1 0">${kop('Kans')}<div class="pk-rijtje"><div class="pk-blok ${t('Blootstelling')}" style="flex:${bl} 1 0">${kop('Blootstelling')}<div class="pk-rijtje">${F.map(blad).join('')}</div></div>${blad('Omstandigheden')}</div></div><div class="pk-blok ${t('Ernst')}" style="flex:${x.Ernst} 1 0">${kop('Ernst')}</div></div>`; }],
+  ['Mozaïek, liggend', 'Van links naar rechts: wat links tegen een tegel ligt, bepaalt die tegel.', '', () =>
+    `<div class="pk-moz">${teg('Blootgestelden', 'zacht', 1, pl('1', '1'))}${teg('Periode', 'zacht', 1, pl('1', '2'))}${teg('Omstandigheden', 'zacht', 1, pl('1/3', '3'))}${teg('Blootstelling', 'vol', 0, pl('2', '1/3'))}${teg('Kans', 'vol', 0, pl('3', '1/4'))}${teg('Ernst', 'vol', 0, pl('5', '1/4'))}</div>`],
+  ['Mozaïek, staand', 'Wat onder een tegel ligt, bepaalt die tegel.', 'is-smal', () =>
+    `<div class="pk-moz is-hoog">${teg('Kans', 'vol', 1, pl('1/4', '1'))}${teg('Blootstelling', 'vol', 1, pl('1/3', '2'))}${teg('Blootgestelden', 'zacht', 0, pl('1', '3'))}${teg('Periode', 'zacht', 0, pl('2', '3'))}${teg('Omstandigheden', 'zacht', 0, pl('3', '2/4'))}${teg('Ernst', 'vol', 1, pl('1/4', '4') + ';margin-top:6px')}</div>`],
+  ['Geneste tegels', 'Elk vak krijgt de kleur van zijn niveau; het aspect klein bovenaan, de waarde eronder.', '', () =>
+    `<div class="pk-rij"><div class="pk-nest ${t('Kans')}">${teg('Kans', 'leeg')}<div class="pk-nest ${t('Blootstelling')}">${teg('Blootstelling', 'leeg')}${F.map(a => teg(a, 'wit')).join('')}</div>${teg('Omstandigheden', 'wit')}</div><div class="pk-nest ${t('Ernst')}">${teg('Ernst', 'leeg')}</div></div>`],
+  ['Drie kaarten op vaste plaatsen', 'Blootstelling, kans en ernst staan altijd op dezelfde plaats: vergelijken van boven naar onder.', '', () =>
+    `<div class="pk-kaarten"><div class="pk-vak">${lab('Blootstelling')}${F.map(fac).join('')}</div><div class="pk-vak">${lab('Kans')}${fac('Blootstelling')}${fac('Omstandigheden')}</div><div class="pk-vak">${lab('Ernst')}</div></div>`],
+  ['Zonnediagram', 'Het risico in het midden; elke ring naar buiten verklaart de ring ervoor. Vraagt altijd een lijstje ernaast.', 'is-smal', () => {
+    const { Blootgestelden: b, Periode: p, Omstandigheden: o, Ernst: e } = x, T = 2 * Math.PI / (b + p + o + e);
+    return `<div class="pk-zon"><svg class="pk-svg" width="96" height="96" viewBox="0 0 114 114" style="flex:none"><circle class="m ${t('Risico')}" cx="57" cy="57" r="13"/>${boog(14, 28, 0, (b + p + o) * T, 'Kans')}${boog(14, 28, (b + p + o) * T, (b + p + o + e) * T, 'Ernst')}${boog(28, 42, 0, (b + p) * T, 'Blootstelling')}${boog(28, 42, (b + p) * T, (b + p + o) * T, 'Omstandigheden')}${boog(42, 56, 0, b * T, 'Blootgestelden')}${boog(42, 56, b * T, (b + p) * T, 'Periode')}</svg><div>${['Kans', 'Blootstelling', ...F, 'Omstandigheden', 'Ernst'].map(a => `<p class="${t(a)}">${a} <b class="pk-v">${k(a)}</b></p>`).join('')}</div></div>`; }],
+  ['Stroomdiagram', 'Factoren vloeien samen tot een uitkomst. Hoe dikker de stroom, hoe hoger de stap.', '', stroom],
+  ['Profiellijn', 'Elke waarde op dezelfde schaal van laag naar hoog. Toont wat het risico omhoog trekt, niet wat bij wat hoort.', '', profiel],
+  ['Vier vragen', 'De inschaling als gewone vragen, voor een gesprek.', '', () => {
+    const v = (vr, h) => `<div class="pk-vraag">${vr}<span>${h}</span></div>`, d = a => `<span class="doc-zin__deel ${t(a)}"><b>${w(a)}</b></span>`;
+    return `<div class="pk-rij" style="gap:0">${v('Hoeveel mensen lopen risico?', d('Blootgestelden'))}${v('Hoe vaak of hoe lang?', d('Periode'))}${v('Hoe zijn de omstandigheden?', d('Omstandigheden'))}${v('Samen geeft dat', lab('Kans'))}${v('Hoe erg kan het zijn?', lab('Ernst'))}</div>`; }],
+  ['Boom met labels', 'Klassieke boomstructuur. Heel duidelijk, maar neemt veel hoogte in.', 'is-smal', () =>
+    `<div class="pk-boom">${lab('Kans')}<ul><li>${lab('Blootstelling')}<ul>${F.map(a => `<li>${lab(a, 1)}</li>`).join('')}</ul></li><li>${lab('Omstandigheden', 1)}</li></ul>${lab('Ernst')}</div>`],
+  ['Meters', 'Een tekstregel per waarde, met vijf blokjes. Het compactst in een smalle kolom.', 'is-smal', () =>
+    `<div class="pk-meters">${[['Kans', 0], ['Blootstelling', 1], ['Blootgestelden', 2], ['Periode', 2], ['Omstandigheden', 1], ['Ernst', 0]].map(([a, d]) =>
+      `<span style="padding-left:${d * 10}px">${a}</span><span class="doc-meter ${t(a)}">${[1, 2, 3, 4, 5].map(n => `<i${n <= x[a] ? ' data-aan' : ''}></i>`).join('')}</span><b class="pk-v ${t(a)}">${w(a)}</b>`).join('')}</div>`],
+  ['Rekensom', 'Van oorzaak naar gevolg. Lijkt al snel op een chemische formule.', '', () => {
+    const p = '<b>+</b>', n = '<span class="pk-pijl">→</span>';
+    return `<div class="pk-rij">${lab('Blootgestelden', 1)}${p}${lab('Periode', 1)}${n}${lab('Blootstelling')}${p}${lab('Omstandigheden', 1)}${n}${lab('Kans')}${p}${lab('Ernst')}${n}${lab('Risico')}</div>`; }]
+];
+
+document.getElementById('balk').innerHTML = Object.keys(S).map(a => `<label>${a}<select data-a="${a}">${S[a].map((l, i) => `<option value="${i + 1}"${x[a] === i + 1 ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`).join('')
+  + '<label>Grootte<select data-zoom><option value="1">100%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>';
+let zoom = 1;
+function teken() {
+  x.Blootstelling = graaf(x.Blootgestelden + x.Periode); x.Kans = graaf(x.Blootstelling + x.Omstandigheden); x.Risico = graaf(x.Kans + x.Ernst);
+  const d = (a, h, keuze) => `<span class="doc-zin__deel${keuze ? ' doc-zin__deel--keuze' : ''} ${t(a)}">${h}</span>`, b = a => `<b>${k(a)}</b>`;
+  const omst = k('Omstandigheden') === 'normaal' ? 'normale' : `${k('Omstandigheden')}e`;
+  document.getElementById('zin').innerHTML = `${d('Blootgestelden', `<b>${w('Blootgestelden')}</b> mensen`, 1)} staan ${d('Periode', b('Periode'), 1)} bloot aan dit gevaar. Daardoor is de ${d('Blootstelling', `blootstelling ${b('Blootstelling')}`)}. Samen met ${d('Omstandigheden', `<b>${omst}</b> omstandigheden`, 1)} maakt dat de ${d('Kans', `kans op schade of letsel ${b('Kans')}`)}. Gebeurt dat, dan is de ${d('Ernst', `ernst ${b('Ernst')}`)}.`;
+  document.getElementById('ideeen').innerHTML = IDEEEN.map(([n, u, kl, f]) => `<section class="pk-idee"><h2>${n}</h2><p>${u}</p><div class="pk-vlak ${kl}" style="zoom:${zoom}">${f()}</div></section>`).join('');
+}
+document.getElementById('balk').addEventListener('change', e => {
+  if (e.target.dataset.a) x[e.target.dataset.a] = +e.target.value; else zoom = +e.target.value;
+  teken();
+});
+teken();
+</script>
+</body>
+</html>

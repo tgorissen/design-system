@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   HUISSTIJL · DOCUMENTEN — designsystem v0.8
+   HUISSTIJL · DOCUMENTEN — designsystem v0.9
    Richtlijnen: DESIGNSYSTEM.md · Visuele referentie: designsystem.html
 
    Cascadelagen (later wint, ongeacht specificiteit):
@@ -8,8 +8,8 @@
    bij voorkeur een token, pas in laatste instantie een componentregel.
 
    Bewuste beperkingen:
-     8 kleuren · alle tinten afgeleid in 3 vaste stappen
-     5 lettergroottes · 2 afrondingen + pil
+     8 kleuren · alle tinten afgeleid in 4 vaste stappen
+     5 lettergroottes · 2 afrondingen + label en pil
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @layer tokens, basis, layout, componenten, thema, hulp;
@@ -34,6 +34,7 @@
     --mix-bg:12%;    /* zachte achtergrond = kleur 12% op wit   */
     --mix-line:30%;  /* lijn               = kleur 30% op wit   */
     --mix-ink:55%;   /* leesbare tekst     = kleur 55% op zwart */
+    --mix-rand:60%;  /* rand van een label = kleur 60% op wit   */
 
     /* 3. Neutralen — afgeleid van navy */
     --ink:var(--navy);                                          /* titels, nadruk */
@@ -70,11 +71,13 @@
     --lh:1.45; --lh-tight:1.35;
     --raster:11pt;   /* vaste regelhoogte in tabellen: elke tekstregel in een rij valt op hetzelfde raster */
 
-    /* 6. Ruimte en vorm — twee afrondingen + pil */
+    /* 6. Ruimte en vorm — twee afrondingen, label en pil */
     --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:36px;
     --radius-s:4px;      /* kleine elementen: mini-icoon, markering, sectiestreep, subkader */
     --radius:10px;       /* al de rest: pagina, kaart, kader, tegel, afbeelding */
+    --radius-label:6px;  /* schaallabel en zindeel */
     --radius-pill:999px;
+    --label-h:15pt;      /* hoogte van een schaallabel en een zindeel */
     --sec-mark:14px;     /* vierkantje voor de sectiekop; ook bruikbaar om tekst op de koptekst uit te lijnen */
     --shadow-sheet:0 24px 70px rgba(20,30,70,.20);
     --shadow-flow:0 12px 30px rgba(20,30,70,.08);
@@ -127,6 +130,7 @@
     --tone-bg:color-mix(in srgb,var(--tone) var(--mix-bg),var(--wit));
     --tone-line:color-mix(in srgb,var(--tone) var(--mix-line),var(--wit));
     --tone-ink:color-mix(in srgb,var(--tone) var(--mix-ink),var(--zwart));
+    --tone-rand:color-mix(in srgb,var(--tone) var(--mix-rand),var(--wit));
   }
 }
 
@@ -242,6 +246,51 @@
   .doc-pill--solid{ background:var(--tone,var(--ink)); border-color:var(--tone,var(--ink)); color:var(--tone-on,var(--on-dark)); }
   .doc-pill--ghost{ background:var(--on-dark-bg); border-color:var(--on-dark-line); color:var(--on-dark); }
 
+  /* Schaallabel: links altijd waarover het gaat, rechts altijd het resultaat.
+     Vaste schaal van vijf: woord + is-schaal-n.
+       <span class="doc-label is-schaal-4"><span class="doc-label__naam">Risico</span><span class="doc-label__waarde">Groot</span></span>
+     Eigen schaal (bv. EMKG): stap en maximum, zonder toon.
+       <span class="doc-label"><span class="doc-label__naam">Huid</span><span class="doc-label__waarde">2</span><span class="doc-label__max">3</span></span> */
+  .doc-label{
+    display:inline-flex; align-items:stretch; height:var(--label-h); padding:0; overflow:hidden; vertical-align:top;
+    border:1px solid var(--tone-rand,var(--line-2)); border-radius:var(--radius-label); background:var(--surface);
+    font-family:var(--font); font-size:var(--fs-s); line-height:calc(var(--label-h) - 2px); letter-spacing:0; text-transform:none; white-space:nowrap;
+  }
+  .doc-label__naam{ display:flex; align-items:center; gap:var(--sp-1); padding:0 3px 0 6px; color:var(--ink); font-weight:500; }
+  .doc-label__waarde{ position:relative; padding:0 7px 0 10px; background:var(--tone-line,var(--line)); color:color-mix(in srgb,var(--tone-ink,var(--ink)) 80%,var(--zwart)); font-weight:700; }
+  .doc-label__max{ position:relative; padding:0 6px 0 7px; background:var(--surface-2); color:var(--ink); font-weight:500; }
+  .doc-label__waarde:has(+ .doc-label__max){ padding-right:7px; }
+  /* pijlpunt: twee schuine helften in de kleur van het vlak */
+  .doc-label__naam + .doc-label__waarde::before,
+  .doc-label__naam + .doc-label__waarde::after{
+    content:""; position:absolute; left:-6px; width:7px; height:50%;
+    background:var(--surface); border-right:1px solid var(--tone-rand,var(--line-2));
+  }
+  .doc-label__naam + .doc-label__waarde::before{ top:0; transform:skewX(31deg); transform-origin:top; }
+  .doc-label__naam + .doc-label__waarde::after{ bottom:0; transform:skewX(-31deg); transform-origin:bottom; }
+  /* schuine streep tussen stap en maximum */
+  .doc-label__max::before{
+    content:""; position:absolute; left:-5px; top:0; bottom:0; width:7px; transform:skewX(-22deg);
+    background:var(--tone-line,var(--line)); border-right:1px solid var(--tone-rand,var(--line-2));
+  }
+  /* Legende: de vijf stappen naast elkaar; elke waarde draagt haar eigen is-schaal-n */
+  .doc-label--schaal .doc-label__waarde{ padding-inline:var(--sp-2); }
+  button.doc-label{ cursor:pointer; }
+
+  /* Zin: een opbouw of redenering als leesbare zin, met de waarden als label.
+     Aspect en waarde samen in een deel, de waarde vet. --keuze: ingevoerde factor, zonder: resultaat. */
+  .doc-zin{ margin:0; font-size:var(--fs-s); line-height:calc(var(--raster) * 2); color:var(--ink-2); }
+  .doc-zin__deel{
+    display:inline-block; height:var(--label-h); margin:-2px 1px 0; padding:0 7px; vertical-align:middle;
+    border:1px solid var(--tone-rand,var(--line-2)); border-radius:var(--radius-label);
+    background:var(--tone-line,var(--line)); color:color-mix(in srgb,var(--tone-ink,var(--ink)) 80%,var(--zwart));
+    font-family:inherit; font-size:inherit; font-weight:500; line-height:calc(var(--label-h) - 2px); white-space:nowrap;
+  }
+  .doc-zin__deel--keuze{ border-color:var(--line-2); background:var(--surface); }
+  .doc-zin__deel b{ font-weight:700; }
+  button.doc-zin__deel{ cursor:pointer; }
+  :is(button.doc-label,button.doc-zin__deel):focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
   /* Signaalwoord */
   .doc-signal{
     height:52px; padding:0 14px; border-radius:var(--radius); line-height:1; text-align:center;
@@ -311,12 +360,18 @@
   .doc-table td .doc-bullets{ gap:0; }
   .doc-table td .doc-bullets > li{ line-height:var(--raster); }
   .doc-table td .doc-pill{ line-height:var(--raster); vertical-align:top; margin-block:calc((var(--raster) - 8px) / 2); }
+  /* Een label beslaat precies twee rasterregels: de tekst op de eerste, de tweede is witruimte */
+  .doc-table td .doc-label{ line-height:calc(var(--label-h) - 2px); margin-block:calc((var(--raster) - var(--label-h)) / 2) calc((var(--raster) * 3 - var(--label-h)) / 2); }
+  .doc-table td .doc-zin{ line-height:calc(var(--raster) * 2); }
+  .doc-table td .doc-zin__deel{ line-height:calc(var(--label-h) - 2px); }
   /* :where() houdt de zebrastreep licht, zodat een groepsrij (__groep) altijd voorrang krijgt */
   .doc-table tbody tr:where(:nth-child(even)) td{ background:var(--surface-2); }
   .doc-table .doc-table__groep td{
     background:var(--accent-soft); color:var(--ink); font-weight:800;
     border-top:2px solid var(--accent-line); padding:9px var(--sp-2);
   }
+  /* Onderrij: hoort bij de rij erboven (colspan) en verschilt er duidelijk van */
+  .doc-table tbody tr.doc-table__sub > td{ background:var(--line); border-color:var(--line-2); padding-block:calc(var(--raster) / 2); }
   /* Plakkende kop: in border-collapse horen randen bij de tabel, niet bij de cel. Een plakkende cel
      zou zonder randen meeschuiven (de inhoud eronder schemert door de kieren). Daarom tekent de
      plakkende kopcel haar eigen randen als binnenschaduw en heeft ze zelf geen rand. */

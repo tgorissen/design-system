@@ -56,7 +56,7 @@
     .ds-swatch .n{ font-family:var(--font-mono); color:var(--ink); font-weight:600; }
     .ds-swatch .v{ font-family:var(--font-mono); color:var(--muted); }
     .ds-swatch .r{ color:var(--accent-ink); }
-    .ds-steps{ display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); }
+    .ds-steps{ display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); }
     .ds-steps span{ display:block; min-width:0; }
     .ds-steps span + span{ border-left:1px solid var(--line); }
     .ds-steps i{ display:block; height:24px; border:0; }
@@ -87,7 +87,7 @@
 
 <nav class="ds-nav">
   <h1>Designsystem<br>documenten</h1>
-  <div class="ver">documenten.css · v0.8</div>
+  <div class="ver">documenten.css · v0.9</div>
 
   <div class="ds-controls">
     <label>Thema</label>
@@ -110,6 +110,8 @@
   <a href="#c-header">Header</a>
   <a href="#c-sec">Sectiekop</a>
   <a href="#c-pill">Pill</a>
+  <a href="#c-label">Schaallabel</a>
+  <a href="#c-zin">Zin</a>
   <a href="#c-signal">Signaalwoord</a>
   <a href="#c-kv">Kerngegeven</a>
   <a href="#c-card">Kaart en icoon</a>
@@ -132,6 +134,7 @@
   <h3>Verder</h3>
   <a href="voorbeeld.html">Sjablonen (A4 + doorlopend) ↗</a>
   <a href="sjabloon-vik.html">VIK met rail ↗</a>
+  <a href="parking.html">Parking: ideeën ↗</a>
   <a href="#bijdragen">Uitbreiden</a>
 </nav>
 
@@ -392,6 +395,41 @@
     </div>
   </section>
 
+  <section id="c-label">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Schaallabel</h3><p>Links altijd waarover het gaat, rechts altijd het resultaat. Nooit omgekeerd. Twee vormen: een woord met kleur op de vaste schaal van vijf, of een stap zonder kleur op een eigen schaal.</p>
+        <div class="ds-use"><div class="ja"><b>Wel</b>Risiconiveau, kans, ernst, blootstelling (woord met <code>is-schaal-n</code>); EMKG-stappen (stap en maximum).</div><div class="nee"><b>Niet</b>Een cijfer of "op 5" bij de vaste schaal: het woord en de kleur zeggen dat al.</div></div></div>
+      <div class="ds-example" data-code>
+<div class="doc-pills">
+  <span class="doc-label is-schaal-5"><span class="doc-label__naam">Risico</span><span class="doc-label__waarde">Zeer groot</span></span>
+  <span class="doc-label is-schaal-3"><span class="doc-label__naam">Blootstelling</span><span class="doc-label__waarde">Matig</span></span>
+  <span class="doc-label"><span class="doc-label__naam">Risico</span><span class="doc-label__waarde">Niet ingeschaald</span></span>
+  <span class="doc-label"><span class="doc-label__naam">Inademing</span><span class="doc-label__waarde">2</span><span class="doc-label__max">4</span></span>
+  <span class="doc-label"><span class="doc-label__naam">Huid</span><span class="doc-label__waarde">2</span><span class="doc-label__max">3</span></span>
+</div>
+      </div>
+      <div class="ds-example" data-code>
+<span class="doc-label doc-label--schaal"><span class="doc-label__naam">Risico</span><span class="doc-label__waarde is-schaal-1">Zeer klein</span><span class="doc-label__waarde is-schaal-2">Klein</span><span class="doc-label__waarde is-schaal-3">Matig</span><span class="doc-label__waarde is-schaal-4">Groot</span><span class="doc-label__waarde is-schaal-5">Zeer groot</span></span>
+      </div>
+      <table class="ds-classes">
+        <tr><td>doc-label + is-schaal-n</td><td>Vaste schaal van vijf: woord en kleur.</td></tr>
+        <tr><td>doc-label__max</td><td>Eigen schaal: het maximum achter de schuine streep. Zonder toon.</td></tr>
+        <tr><td>doc-label--schaal</td><td>Legende met de vijf stappen.</td></tr>
+        <tr><td>button.doc-label</td><td>Klikbaar, bv. voor een pop-over met het criterium.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="c-zin">
+    <div class="ds-comp">
+      <div class="ds-comp__head"><h3>Zin</h3><p>Een opbouw of redenering als zin die je kan voorlezen. Aspect en waarde staan samen in een deel, de waarde vet. Grijze rand: een gekozen factor. Gekleurde rand: een resultaat, of de ernst.</p>
+        <div class="ds-use"><div class="ja"><b>Wel</b>Uitleggen hoe een niveau tot stand komt, in een gesprek.</div><div class="nee"><b>Niet</b>Veel gevallen snel vergelijken: zie de <a href="parking.html">parking</a>.</div></div></div>
+      <div class="ds-example" data-code>
+<p class="doc-zin"><span class="doc-zin__deel doc-zin__deel--keuze is-schaal-3"><b>Enkele</b> mensen</span> staan <span class="doc-zin__deel doc-zin__deel--keuze is-schaal-4"><b>regelmatig</b></span> bloot aan dit gevaar. Daardoor is de <span class="doc-zin__deel is-schaal-4">blootstelling <b>groot</b></span>. Samen met <span class="doc-zin__deel doc-zin__deel--keuze is-schaal-4"><b>ongunstige</b> omstandigheden</span> maakt dat de <span class="doc-zin__deel is-schaal-5">kans op schade of letsel <b>zeer groot</b></span>. Gebeurt dat, dan is de <span class="doc-zin__deel is-schaal-4">ernst <b>groot</b></span>.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="c-signal">
     <div class="ds-comp">
       <div class="ds-comp__head"><h3>Signaalwoord</h3><p>CLP-signaalwoord in de header. Standaard rood; binnen een thema in de themakleur.</p></div>
@@ -483,14 +521,15 @@
 
   <section id="c-table">
     <div class="ds-comp">
-      <div class="ds-comp__head"><h3>Datatabel</h3><p>Echte <code>&lt;table&gt;</code> voor gestructureerde gegevens. Groepsrijen met <code>.doc-table__groep</code>; kop blijft staan op scherm (<code>--sticky</code>) en herhaalt bij afdruk.</p></div>
+      <div class="ds-comp__head"><h3>Datatabel</h3><p>Echte <code>&lt;table&gt;</code> voor gestructureerde gegevens. Groepsrijen met <code>.doc-table__groep</code>; kop blijft staan op scherm (<code>--sticky</code>) en herhaalt bij afdruk. Een rij die bij de rij erboven hoort, krijgt <code>.doc-table__sub</code> (colspan, eigen achtergrond). Een schaallabel beslaat twee rasterregels: de tekst staat op dezelfde lijn als de andere kolommen.</p></div>
       <div class="ds-example" data-code>
 <table class="doc-table doc-table--sticky">
   <thead><tr><th style="width:5%">#</th><th>Risico</th><th>Omschrijving</th><th style="width:14%">Niveau</th></tr></thead>
   <tbody>
     <tr class="doc-table__groep"><td colspan="4">Mechanische gevaren <span class="doc-muted">(2 risico's)</span></td></tr>
     <tr><td>1</td><td><strong>Snijden aan handgereedschap</strong><div class="doc-muted">Mes, cutter</div></td><td>Voorbeeldtekst.</td><td><span class="doc-pill is-crit">Hoog</span></td></tr>
-    <tr><td>2</td><td><strong>Knellen</strong></td><td><span class="doc-leeg">Niet ingevuld</span></td><td><span class="doc-pill is-warn">Middel</span></td></tr>
+    <tr><td>2</td><td><strong>Knellen</strong></td><td><span class="doc-leeg">Niet ingevuld</span></td><td><span class="doc-label is-schaal-3"><span class="doc-label__naam">Risico</span><span class="doc-label__waarde">Matig</span></span></td></tr>
+    <tr class="doc-table__sub"><td></td><td colspan="3"><p class="doc-zin"><span class="doc-zin__deel doc-zin__deel--keuze is-schaal-3"><b>Enkele</b> mensen</span> staan <span class="doc-zin__deel doc-zin__deel--keuze is-schaal-2"><b>kortstondig</b></span> bloot aan dit gevaar.</p></td></tr>
   </tbody>
 </table>
       </div>
@@ -759,7 +798,7 @@ document.querySelectorAll('[data-code]').forEach(ex => {
 const PALET = ['navy','oranje','geel','groen','rood','blauw','zwart','wit'];
 const ACCENT = ['accent','accent-soft','accent-line','accent-ink','accent-on'];
 const NEUTRAAL = ['ink','ink-2','muted','faint','line-2','line','surface-2','surface','brand-2','on-dark-2','on-dark-3'];
-const STAPPEN = [['bg','12%','mix-bg','var(--wit)'],['lijn','30%','mix-line','var(--wit)'],['tekst','55%','mix-ink','var(--zwart)']];
+const STAPPEN = [['bg','12%','mix-bg','var(--wit)'],['lijn','30%','mix-line','var(--wit)'],['tekst','55%','mix-ink','var(--zwart)'],['rand','60%','mix-rand','var(--wit)']];
 
 function tokenVal(el, n){ return getComputedStyle(el).getPropertyValue('--' + n).trim(); }
 
@@ -793,7 +832,7 @@ function renderScales(){
     + `<div><span class="n">--font-mono</span><span class="v">Plex Mono</span><span class="doc-mono" style="color:var(--ink)">H314 · 070 245 245 · 5–25 °C</span></div>`;
   document.getElementById('space-scale').innerHTML = ['sp-1','sp-2','sp-3','sp-4','sp-5','sp-6','gap-block','page-pad'].map(k =>
     `<div><span class="n">--${k}</span><span class="v">${tokenVal(host,k)}</span><span><span class="ds-bar" style="display:block;width:var(--${k})"></span></span></div>`).join('');
-  document.getElementById('radius-scale').innerHTML = ['radius-s','radius','radius-pill'].map(k =>
+  document.getElementById('radius-scale').innerHTML = ['radius-s','radius-label','radius','radius-pill'].map(k =>
     `<div><span class="n">--${k}</span><span class="v">${tokenVal(host,k)}</span><span><span style="display:block;width:80px;height:34px;border:2px solid var(--accent);border-radius:var(--${k})"></span></span></div>`).join('');
 }
 

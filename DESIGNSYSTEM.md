@@ -1,4 +1,4 @@
-# Designsystem documenten — v0.8
+# Designsystem documenten — v0.9
 
 Gedeelde huisstijl voor alle afdrukbare HTML-documenten uit de AI-projecten
 (werkplekinstructiekaarten, risicoanalyses, rapporten, samenvattingen).
@@ -7,6 +7,7 @@ Gedeelde huisstijl voor alle afdrukbare HTML-documenten uit de AI-projecten
 |---|---|
 | `documenten.css` | Het systeem: tokens, layout, componenten, thema's. Enige bron van waarheid. |
 | `designsystem.html` | Visuele referentie: alle tokens en componenten live, met kopieerbare code. |
+| `parking.html` | Ideeën die niet in het systeem zitten: vijftien visualisaties van een risiconiveau, met zelf te kiezen waarden. |
 | `voorbeeld.html` | Sjablonen: vaste A4-pagina in elk thema en een doorlopend document. |
 | `sjabloon-vik.html` | Eerste doelbeeld van de VIK (v0.5, verouderd). De actuele uitwerking is `../Vic, de VIK-verbeteraar/template.html`. |
 | `DESIGNSYSTEM.md` | Dit bestand: afspraken voor mensen en agents. |
@@ -18,7 +19,7 @@ een pad naar deze map. Zo werkt de opmaak overal (ook in een kopie, een bijlage
 of een voorbeeldvenster) en volgen alle projecten automatisch elke wijziging.
 
 ```html
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.61.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="https://tgorissen.github.io/design-system/documenten.css">
 <!-- alleen bij een ander formaat dan A4 staand, marge 0: -->
 <style>@page { size: A3 landscape; margin: 12mm; }</style>
@@ -34,8 +35,8 @@ Thema: `data-thema="gevaar"`, `"gebod"` of `"verbod"` op `html`, `body` of één
 | Online | https://tgorissen.github.io/design-system/ — stylesheet: `documenten.css` |
 | Bron | deze map (`AI/Huisstijl`); `backups/` gaat niet mee online |
 
-Bijwerken: wijzig in deze map, verhoog de versie (zie "Uitbreiden"), dan
-`git add -A && git commit -m "…" && git push`. GitHub Pages zet de nieuwe versie
+Bijwerken: wijzig in deze map, verhoog de versie (zie "Uitbreiden") en dubbelklik op
+`Zet online.command` (of `git add -A && git commit -m "…" && git push`). GitHub Pages zet de nieuwe versie
 binnen een à twee minuten online; elk project volgt vanzelf. Een wijziging aan
 de stylesheet raakt dus meteen alle documenten: controleer `designsystem.html`
 en `voorbeeld.html` visueel vóór de push.
@@ -57,6 +58,11 @@ en `voorbeeld.html` visueel vóór de push.
    2 klein = groen · 1 zeer klein = lichtgrijs. Niet ingeschaald → geen toon.
    Een project vertaalt een waarde nooit zelf naar een kleur of een
    tussencategorie (hoog/middel/laag); het geeft alleen het getal door.
+   **Label:** links staat altijd het aspect, rechts altijd het resultaat
+   (`Risico › Groot`), nooit omgekeerd. Op de vaste schaal van vijf alleen het
+   woord, geen cijfer en geen "op 5". Een maximum staat er alleen bij een schaal
+   met een eigen lengte (EMKG: inademing 4 stappen, huid en ogen 3), en dan
+   zonder kleur.
 3. **Componenten hebben geen buitenmarge.** Afstand komt van `.doc-body`
    (verticaal) en `.doc-grid` / `.doc-split` (naast elkaar). Geen losse
    marge-uitzonderingen per pagina; past een vaste pagina niet, dan inkorten
@@ -86,12 +92,13 @@ past het ontwerp aan, niet het systeem.
 **Kleur — 8 waarden.** `--navy`, `--oranje`, `--geel`, `--groen`, `--rood`,
 `--blauw`, `--zwart`, `--wit`. Elke tint wordt afgeleid met drie vaste
 mengstappen: achtergrond (`--mix-bg`, 12% op wit), lijn (`--mix-line`, 30% op
-wit) en tekst (`--mix-ink`, 55% op zwart). Neutralen zijn mengsels van navy.
+wit) en tekst (`--mix-ink`, 55% op zwart), plus de rand van een label
+(`--mix-rand`, 60% op wit). Neutralen zijn mengsels van navy.
 
 | Groep | Tokens |
 |---|---|
 | Accent (thema) | `--accent`, `--accent-soft`, `--accent-line`, `--accent-ink`, `--accent-on` |
-| Toon (status) | `--tone`, `--tone-bg`, `--tone-line`, `--tone-ink`, `--tone-on` — gezet door `is-ok` (groen), `is-warn` (geel), `is-crit` (rood), `is-info` (blauw), `is-accent` |
+| Toon (status) | `--tone`, `--tone-bg`, `--tone-line`, `--tone-ink`, `--tone-rand`, `--tone-on` — gezet door `is-ok` (groen), `is-warn` (geel), `is-crit` (rood), `is-info` (blauw), `is-accent` |
 | Toon (schaal) | dezelfde tokens, gezet door `is-schaal-1` (lichtgrijs: `--faint`) … `is-schaal-5` (rood); oranje = `--oranje`, gelijk aan het standaardaccent |
 | Tekst | `--ink` (titels), `--ink-2` (lopende tekst), `--muted`, `--faint`, `--on-dark`, `--on-dark-2`, `--on-dark-3` |
 | Vlakken | `--page-bg`, `--surface`, `--surface-2`, `--line`, `--line-2`, `--brand`, `--brand-2`, `--on-dark-bg`, `--on-dark-line` |
@@ -109,8 +116,18 @@ wit) en tekst (`--mix-ink`, 55% op zwart). Neutralen zijn mengsels van navy.
 Hiërarchie binnen dezelfde grootte maak je met gewicht (500/700/800),
 kapitalen en kleur, niet met een tussenmaat.
 
-**Afronding — 2 stappen + pil.** `--radius-s` (4px: mini-icoon, markering,
-subkader) · `--radius` (10px: al de rest) · `--radius-pill`.
+**Afronding — 2 stappen + label en pil.** `--radius-s` (4px: mini-icoon, markering,
+subkader) · `--radius-label` (6px: schaallabel, zindeel) · `--radius` (10px: al de rest) · `--radius-pill`.
+
+**Iconen – Tabler.** Eén set voor alle projecten (beslissing van Toon,
+23/12/2026): [Tabler Icons](https://tabler.io/icons), lijnversie, licentie MIT.
+`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.61.0/dist/tabler-icons.min.css">`,
+daarna `<i class="ti ti-eye"></i>`. Geen eigen getekende iconen en geen tweede
+set in hetzelfde document. GHS-symbolen en ISO 7010-borden vallen hier niet
+onder: die blijven de officiële afbeeldingen. Een icoon dat zonder tekst staat,
+krijgt altijd een `title` en een `aria-label`.
+Rik, Vic en Xeno gebruiken Tabler (sinds 23/12/2026). Lijniconen ogen lichter dan
+volle vormen: maak ze in een gekleurd bolletje groter (Vic: `calc(var(--fs-l) * 1.6)`).
 
 **Ruimte.** `--sp-1` … `--sp-6` (4–36px), `--gap-block`, `--page-pad`, `--sec-mark` (markering sectiekop).
 
@@ -147,12 +164,14 @@ toe met één tokenregel in de laag `tokens`; het decor werkt automatisch.
 | Header | `doc-header`, `__in`, `__aside`, `doc-kicker`, `doc-title`, `doc-sub`, `doc-tile` | Documentkop |
 | Sectiekop | `doc-sec` | Opent elk blok; `h2`/`h3` |
 | Pill | `doc-pills`, `doc-pill` (`--solid`, `--ghost`) + toon | Kort label, status |
+| Schaallabel | `doc-label` (`--schaal`), `__naam`, `__waarde`, `__max` + `is-schaal-n` | Aspect en resultaat in één label; klikbaar als `button` |
+| Zin | `doc-zin`, `__deel` (`--keuze`) + `is-schaal-n` | Opbouw van een niveau als leesbare zin |
 | Signaalwoord | `doc-signal`, `__k`, `__v` | CLP-signaalwoord |
 | Kerngegeven | `doc-kv` (`--outline`), `__k`, `__v` (`--groot`), `__d` | Label + waarde, tellers |
 | Kaart | `doc-card` (`--tint`, `--icoon`), `__t`, `__d`, `doc-icon` (`--s`, `--rond`) | Afgebakend blok |
 | Stappen | `doc-steps`, `doc-step`, `__n/__t/__d`, `doc-steps__sep` | Volgtijdelijke handeling |
 | Lijsten | `doc-list` + toon, `doc-bullets` | Wel/niet, opsomming |
-| Datatabel | `doc-table` (`--sticky`), `doc-table__groep` | Gestructureerde gegevens |
+| Datatabel | `doc-table` (`--sticky`), `doc-table__groep`, `doc-table__sub` | Gestructureerde gegevens; `__sub` is een rij die bij de rij erboven hoort |
 | Coderijen | `doc-deflist`, `__row` | H/P-zinnen, specificaties |
 | Meter | `doc-meter` (`--sterk`) + optioneel `is-schaal-n` | Waarde op een vijfpuntsschaal als lengte: vijf blokjes, `data-aan` op de gevulde |
 | Callout | `doc-callout` + toon, `__h`, `__item`, `doc-follow` | Veiligheid, incident, opmerking |
@@ -170,6 +189,10 @@ toe met één tokenregel in de laag `tokens`; het decor werkt automatisch.
 | Paginering | `doc-pagebreak`, `doc-ommezijde`, `doc-break` | Tweezijdig document |
 | Schermlaag | `doc-ui-picker` (`__kop`, `__body`, `__lijst`, `__info`, `__sectie`), `doc-ui-seg`, `doc-ui-label`, `doc-ui-lightbox` (`__knop--vorige/--volgende/--sluit`) | Bediening, nooit op papier; toestand via `data-dicht`, `aria-current`, `aria-pressed`, `data-open`, `data-enkel` |
 | Hulp | `doc-code`, `doc-mono`, `doc-muted`, `doc-klein`, `doc-leeg`, `doc-ph`, `doc-tekst`, `doc-stack`, `doc-screen-only`, `doc-print-only` | |
+
+**Regelraster in tabellen.** Alle tekst in een rij staat op `--raster`. Een schaallabel beslaat
+precies twee rasterregels: de tekst op de eerste (gelijk met de andere kolommen), de tweede is
+witruimte.
 
 Markup per component: zie `designsystem.html` (knop "Kopieer").
 
@@ -229,7 +252,19 @@ Projectcss in `template.html`, uitsluitend met tokens:
 3. Documenteer het in `designsystem.html` (voorbeeld met `data-code`) en in de tabel hierboven.
 4. Verhoog de versie in de kop van `documenten.css` en hieronder.
 
+## Parking
+
+`parking.html` bewaart visualisaties die Toon goed vond, maar die niet in gebruik zijn. Voor het
+gesprek met de leerkracht koos hij op 24/12/2026 voor de zin, omdat die het eenvoudigst is. De
+parking dient voor later, bijvoorbeeld een presentatie: kies de waarden en de grootte, en druk af
+naar PDF voor scherpe beelden. Gebruik niets uit de parking in een project zonder dat Toon het
+vraagt. Wordt een idee toch gebruikt, dan verhuist het eerst als component naar `documenten.css`.
+
 ## Versies
+
+- **v0.9** (2026-12-24) — `doc-label` (schaallabel), `doc-zin` (opbouw als zin) en
+  `doc-table__sub` (rij die bij de rij erboven hoort), met de tokens `--mix-rand`, `--tone-rand`,
+  `--radius-label` en `--label-h`. Nieuw: `parking.html`. RA-viewer (Rik) gebruikt alle drie.
 
 - **v0.8** (2026-12-05) — component `doc-meter`: vijfpuntswaarde als lengte
   (grijs, `--sterk` voor een tussenresultaat, toon optioneel). Voor dichte
